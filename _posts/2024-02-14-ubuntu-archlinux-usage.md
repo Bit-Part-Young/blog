@@ -414,7 +414,7 @@ sudo passwd root
 `Alt + F2` - 打开运行对话框
 
 更改 sddm theme
->
+>[GitHub - aczw/sddm-theme-corners: customizable SDDM theme that puts stuff on your screen corners](https://github.com/aczw/sddm-theme-corners)
 
 ubuntu kde 关闭开机时的虚拟键盘：[KDE Plasma, virtual keyboard on login - Ask Ubuntu](https://askubuntu.com/questions/1445190/kde-plasma-virtual-keyboard-on-login)
 

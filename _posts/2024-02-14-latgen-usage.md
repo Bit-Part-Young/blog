@@ -136,8 +136,8 @@ Please select the type of your lattice:
 ```
 
 
-
 - 多晶选项
+
 ```bash
 The necessary info for polycrystal info can be provided either by stdin, or
 read from a file. In the previous case, the position and the orientation of
@@ -164,7 +164,6 @@ WARNING: there might be overlaped atoms, check by yourself!!!
 >>>>>>============= End of Polycrystal generation ==============<<<<<<
 
 ```
-
 
 
 
