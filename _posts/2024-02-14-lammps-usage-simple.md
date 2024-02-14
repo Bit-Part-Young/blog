@@ -83,7 +83,7 @@ lmp -h
 
 ### Mac 安装 LAMMPS GUI
 
-```
+```markdown
 LAMMPS and LAMMPS GUI universal binaries for macOS (arm64/x86_64)
 =================================================================
 
