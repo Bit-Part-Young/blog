@@ -2,8 +2,8 @@
 
 # 从 Obsidian md 文档中更新 hexo-demo 的 notes md 文档
 
-repo_path=$HOME/scripts/jekyll-demo
-post_md_path=${repo_path}/_posts
+repo_path="$HOME/scripts/jekyll-demo"
+post_md_path="${repo_path}/_posts"
 
 obsd_md_path="${HOME}/scripts/obsidian-md"
 if [[ $HOSTNAME =~ "DESKTOP" ]]; then
