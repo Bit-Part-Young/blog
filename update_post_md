@@ -13,7 +13,6 @@ elif [[ $HOSTNAME =~ "LAPTOP" ]]; then
 fi
 
 obsd_md_files=$(find ${obsd_md_path} -type f -name "*.md")
-# post_md_files=$(find ${obsd_md_path} -type f -name "*.md")
 
 for post_md in $(ls $post_md_path); do
     if [[ $post_md =~ ".md" ]]; then
