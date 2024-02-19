@@ -180,7 +180,7 @@ pip config set global.index-url https://pypi.tuna.tsinghua.edu.cn/simple
 
 ### Miniconda3 目录结构
 
-```txt
+```text
 miniconda3
 ├── bin/
 ├── compiler_compat/

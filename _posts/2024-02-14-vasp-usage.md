@@ -145,7 +145,7 @@ GW 计算
 POSCAR 第二行值如果为负数，表示体积
 
 例子：
-```txt
+```text
 Cubic BN
 3.57
 0.0 0.5 0.5
@@ -173,7 +173,7 @@ Direct
 
 
 其他一些例子
-```txt
+```text
 Cubic BN
 3.57
 0.00000000 0.50000000 0.50000000
@@ -227,7 +227,7 @@ grep ENMAX POTCAR
 
 
 示例
-```txt
+```text
   PAW_PBE Cu 22Jun2005
    11.0000000000000
  parameters from PSCTR are:
@@ -304,7 +304,7 @@ END of PSCTR-controll parameters
 
 
 常规 k 点网格
-```txt
+```text
 Regular k-point mesh
 0              ! 0 -> determine number of k points automatically
 Gamma          ! generate a Gamma centered mesh
@@ -332,7 +332,7 @@ Gamma          ! generate a Gamma centered mesh
 当性质依赖于 k 矢量时，通常沿高对称性路径将属性可视化。线模式（line mode）表示在布里渊区用户定义的点之间生成 k 点。最常用的情况是分析电子带结构。
 
 
-```txt
+```text
 k points along high symmetry lines
  40              ! number of points per line
 line mode
@@ -430,7 +430,7 @@ N：Methfessel-Paxton order N（默认 1）
 
 
 Tetrahedron method 需 k 点数目大于等于 4
-```txt
+```text
  VERY BAD NEWS! internal error in subroutine IBZKPT:
  Tetrahedron method fails for NKPT<4. NKPT =       1
 ```
@@ -700,7 +700,7 @@ Tetrahedron method 需 k 点数目大于等于 4
 ### 输出文件
 
 输出文件结构示例
-```txt
+```text
 .
 ├── AECCAR0
 ├── AECCAR1
@@ -795,7 +795,7 @@ k-points           NKPTS =     35   k-points in BZ     NKDIM =     35   number o
 
 
 示例内容
-```txt
+```text
  vasp.5.4.4.18Apr17-6-g9f103f2a35 (build Nov 17 2020 17:54:46) complex          
   
  executed on             LinuxIFC date 2023.09.26  17:09:42
@@ -961,7 +961,7 @@ tot          0.000   0.000   0.000   0.000
 
 
 文件内容示例
-```txt
+```text
        N       E                     dE             d eps       ncg     rms          rms(c)
 DAV:   1     0.262963906782E+03    0.26296E+03   -0.13606E+04  2304   0.140E+03
 DAV:   2    -0.147719592593E+02   -0.27774E+03   -0.26887E+03  2384   0.300E+02
@@ -998,7 +998,7 @@ VASP 计算结束后的构型文件
 
 
 LORBIT=11 时的格式
-```txt
+```text
 # of k-points:    5         # of bands:   26         # of ions:    3
 
 k-point     1 :    0.00000000 0.00000000 0.00000000     weight = 0.06250000
@@ -1058,7 +1058,7 @@ CHGCAR 文件内容：结构、电荷密度、augmentation occupancies
 与 KPOINTS 文件兼容，如果在 KPOINTS 文件中选择了自动生成 k 点网格，则会生成 IBZKPT 文件。
 
 示例
-```txt
+```text
 Automatically generated mesh
       35
 Reciprocal lattice

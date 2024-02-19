@@ -169,7 +169,7 @@ zotero 文献存储路径修改（默认 C 盘）
 >[如何在Zotero中设置webdav连接到坚果云？ | 坚果云帮助中心](https://help.jianguoyun.com/?p=3168)
 >[Zotero × Logseq | 有意栽花花满枝](https://blog.hjroyal.top/posts/tools/2023-04-zotero_logseq/)
 
-```txt
+```text
 toi.teracloud.jp/dav
 dav.jianguoyun.com/dav
 ```
@@ -268,7 +268,7 @@ md 转成 notion（在 notion 的页面中生成子页面）
 
 解决方法：[HTTPError - Invalid Input · Issue #40 · Cobertos/md2notion · GitHub](https://github.com/Cobertos/md2notion/issues/40)
 
-```txt
+```bash
 pip install notion-cobertos-fork
 ```
 
@@ -371,7 +371,7 @@ MongoDB 数据库的管理工具。
 - 选项 - 常规设置 - 接管以下浏览器，仅 chrome 和 firefox（取消勾选 edge，因其会经常提示下载更新包）
 - 选项 - 文件类型 - 以下站点不自动下载
 
-```txt
+```text
 pdf.sciencedirectassets.com pubs.acs.org journals.aps.org onlinelibrary.wiley.com
 ```
 

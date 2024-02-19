@@ -369,7 +369,7 @@ alias | grep ^q
 
 - 超算队列内存情况
 
-```txt
+```text
 arm128c256g    每核2G内存    arm
 64c512g        每核8G内存    siyuan
 cpu            每核4G内存    pi
@@ -384,7 +384,7 @@ cpu，small和dgx2队列作业运行时间最长7天，huge和192c6t最长2天�
 
 - 队列资源选择
 
-```txt
+```text
 资源如何选择？
 交我算HPC+AI平台采用 CentOS 的操作系统，配以 Slurm 作业调度系统，所有计算节点资源和存储资源，均可统一调用。
 
@@ -418,7 +418,7 @@ sbatch: error: Batch job submission failed: Unspecified error
 
 - 超算收费情况（2023.05.30）
 
-```txt
+```text
 交我算平台集群总费用为CPU，GPU和存储费用之和。费率标准如下：
 
 CPU 价格：0.04元/核/小时（Pi 2.0集群 cpu/small/huge/192c6t/debug 队列）
@@ -1148,7 +1148,7 @@ make install
 
 编译成功：
 
-```txt
+```text
 
     \o/ Compilation was successful!
 
@@ -1211,7 +1211,7 @@ ln -s /dssg/opt/icelake/linux-centos8-icelake/gcc-8.5.0/intel-oneapi-compilers-2
 
 VASP5.4.4 源代码目录结构：
 
-```txt
+```text
 vasp.X.X.X (root directory)
                             |
          ---------------------------------------
@@ -1276,7 +1276,7 @@ make
 
 VASP6.3.0 源代码目录结构：
 
-```txt
+```text
                   vasp.x.x.x (root directory)
                                |
          ------------------------------------------------

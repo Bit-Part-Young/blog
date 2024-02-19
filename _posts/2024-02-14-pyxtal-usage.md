@@ -70,7 +70,7 @@ pyxtal_symmetry.py -h
 
 输出：
 
-```txt
+```text
 ------Crystal from Build------
 Dimension: 3
 Composition: Nb10Nb10Si6

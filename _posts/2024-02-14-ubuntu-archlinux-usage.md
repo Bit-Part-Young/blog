@@ -640,6 +640,16 @@ xrandr
 ```
 
 
+```bash
+# 查看 shell
+cat /etc/shells
+
+# 将 默认 shell 设为 zsh
+chsh -s /bin/zsh
+```
+
+
+
 ---
 
 ### 相关问题
@@ -819,7 +829,7 @@ make PREFIX=. install && make clean
 
 ### g++、gcc
 
-```txt
+```bash
 sudo apt install build-essential
 
 sudo pacman -S gcc
@@ -1007,7 +1017,7 @@ sudo pacman -S protobuf
 
 
 Intel® oneAPI Base Toolkit 2024 版包含的东西
-```txt
+```text
 Intel® oneAPI Collective Communications Library
 Intel® oneAPI Data Analytics Library
 Intel® oneAPI Deep Neural Network Library
@@ -1025,7 +1035,7 @@ Optional: Intel® FPGA Add-on for oneAPI Base Toolkit
 ```
 
 Intel® oneAPI HPC Toolkit 2024 版包含的东西
-```txt
+```text
 # 缺少 C++ Compiler Classic
 Intel® oneAPI DPC++/C++ Compiler (separate download required)
 Intel® Fortran Compiler & Intel® Fortran Compiler Classic (separate download required)
