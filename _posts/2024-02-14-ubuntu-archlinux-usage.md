@@ -514,7 +514,7 @@ rclone mount jbox: /home/yangsl/jbox --vfs-cache-mode=minimal
 
 ###### 其他
 
-- Tabby 相关设置：设置 - 终端 - 鼠标，鼠标右键点击设置为 " 粘贴 "；剪贴板，勾选 " 选中时复制 "
+- Tabby 相关设置：设置 - 终端 - 鼠标，鼠标右键点击设置为 “粘贴”；剪贴板，勾选 “选中时复制”
 - WPS 界面中文设置：[Linux 英文系统下，切换wps界面语言为中文 · GitHub](https://gist.github.com/YcSmile/039024e79b9d7dca38e80fdca7890620)
 
 
@@ -1053,7 +1053,7 @@ sudo ./installer
 
 安装的虚拟机设置：
 
-- 常规 - 高级：共享粘贴板和拖放设置成 " 双向 "
+- 常规 - 高级：共享粘贴板和拖放设置成“双向”
 - 网络 - 网卡 1：网络地址转换 (NAT)
 
 ---
