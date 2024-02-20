@@ -1,9 +1,11 @@
 ---
 title: Obsidian 使用
 top: false
+pin: false
 cover: false
 toc: true
 mathjax: true
+math: true
 summary: Obsidian 使用
 tags:
   - obsidian

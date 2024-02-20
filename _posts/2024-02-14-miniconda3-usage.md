@@ -1,9 +1,11 @@
 ---
 title: Miniconda3 安装与使用
 top: false
+pin: false
 cover: false
 toc: true
 mathjax: true
+math: true
 summary: Miniconda3 安装与使用
 tags:
   - Miniconda3

@@ -1,9 +1,11 @@
 ---
 title: Ubuntu、Arch Linux 使用
 top: false
+pin: false
 cover: false
 toc: true
 mathjax: true
+math: true
 summary: Ubuntu、Arch Linux 使用
 tags:
   - Ubuntu

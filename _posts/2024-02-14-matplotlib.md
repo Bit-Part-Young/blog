@@ -1,9 +1,11 @@
 ---
 title: Matplotlib
 top: false
+pin: false
 cover: false
 toc: true
 mathjax: true
+math: true
 summary: Matplotlib
 tags:
   - Matplotlib

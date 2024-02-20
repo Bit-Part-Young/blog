@@ -1,9 +1,11 @@
 ---
 title: Windows 常用软件
 top: false
+pin: false
 cover: false
 toc: true
 mathjax: true
+math: true
 summary: Windows 常用软件
 tags:
   - 软件

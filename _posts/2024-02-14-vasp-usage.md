@@ -1,9 +1,11 @@
 ---
 title: VASP 安装与使用
 top: true
+pin: true
 cover: false
 toc: true
 mathjax: true
+math: true
 summary: VASP 安装与使用
 tags:
   - VASP

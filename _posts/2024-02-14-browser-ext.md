@@ -1,9 +1,11 @@
 ---
 title: 浏览器常用插件
 top: false
+pin: false
 cover: false
 toc: true
 mathjax: true
+math: true
 summary: 浏览器常用插件
 tags:
   - Chrome

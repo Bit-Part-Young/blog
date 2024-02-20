@@ -1,9 +1,11 @@
 ---
 title: Linux 命令行工具
 top: false
+pin: false
 cover: false
 toc: true
 mathjax: true
+math: true
 summary: Linux 命令行工具
 tags:
   - CLI

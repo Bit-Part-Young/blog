@@ -1,9 +1,11 @@
 ---
 title: VSCode 常用插件
 top: false
+pin: false
 cover: false
 toc: true
 mathjax: true
+math: true
 summary: VSCode 常用插件
 tags:
   - VSCode
