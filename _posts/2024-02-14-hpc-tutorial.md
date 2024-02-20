@@ -1,9 +1,11 @@
 ---
 title: HPC & Master & Manager Tutorial
 top: true
+pin: true
 cover: false
 toc: true
 mathjax: true
+math: true
 summary: HPC & Master & Manager Tutorial
 tags:
   - HPC
