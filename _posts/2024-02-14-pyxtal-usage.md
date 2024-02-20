@@ -6,9 +6,9 @@ toc: true
 mathjax: true
 summary: PyXtal 安装与使用
 tags:
+  - 模型构建
   - PyXtal
 categories:
-  - 模型构建
   - 科研工具
 date: 2023-07-02 15:56:30
 abbrlink: 56568
@@ -19,10 +19,7 @@ password:
 
 ## 介绍
 
-WIP…
-
-
->[PyXtal — PyXtal 0.6.2 documentation](https://pyxtal.readthedocs.io/en/latest/)
+[PyXtal documentation](https://pyxtal.readthedocs.io/en/latest/)
 
 
 
@@ -38,23 +35,12 @@ pip install -U git+https://github.com/qzhu2017/PyXtal.git@master
 ```
 
 
-可执行程序
-```bash
-pyxtal_main.py -h
-
-pyxtal_symmetry.py -h
-```
-
-
 
 ---
 
 ## 使用
 
->示例：六方γ-Nb5Si3 结构构建
-
-
-六方γ-Nb5Si3 结构信息：
+以六方 γ-Nb5Si3 构型构建示例；六方γ-Nb5Si3 结构信息：
 
 - $D8_8$，$Mn_5Si_3$ 原型，hP16；
 - 空间群为 P63/mcm（193）；
