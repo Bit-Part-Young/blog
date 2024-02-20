@@ -103,7 +103,7 @@ Obsidian 软件配置模板：[obsidian-config: Obsidian configuration template.
 
 #### PC 端之间
 
-Obsidian + Git 插件（版本控制 gitee/github 平台）+github 图床（图片自动上传并转成图链），即可实现笔记云同步。obsidian 也可换成 typora，但个人喜欢 obsidian 中的 vim 功能。
+Obsidian + Git 插件（版本控制 gitee/github 平台） + github 图床（图片自动上传并转成图链），即可实现笔记云同步。obsidian 也可换成 typora，但个人喜欢 obsidian 中的 vim 功能。
 
 
 ---
@@ -149,8 +149,7 @@ obsidian LaTeX 相关插件
 个人 `.obsidian.vimrc` 设置：[.obsidian.vimrc · Falling Slowly/obsidian-config - Gitee.com](https://gitee.com/yangsl306/obsidian-config/blob/main/.obsidian.vimrc)
 
 
-- [ ] 状态栏 powerline 设置不起作用
->[vimrc support里面提到可以定制状态栏成powerline风格，但是无效 - 疑问解答 - Obsidian 中文论坛](https://forum-zh.obsidian.md/t/topic/23660)
+- [ ] 状态栏 powerline 设置不起作用：[vimrc support里面提到可以定制状态栏成powerline风格，但是无效 - 疑问解答 - Obsidian 中文论坛](https://forum-zh.obsidian.md/t/topic/23660)
 
 
 ---
@@ -186,6 +185,7 @@ Git 插件以实现云同步。
 数据同步；支持 S3、Dropbox、WebDev（常用，推荐 Infini Cloud）、Onedrive 远程服务。
 
 ---
+
 相关设置：
 
 - 填写服务器地址、用户和密码信息
@@ -236,13 +236,6 @@ Vault 信息统计，包括文档数，文档中的字符和词数（出现在�
 
 ---
 
-### Emoji Shortcodes
-
-显示 markdown emoji。
-
-
----
-
 ### Obsidian Enhancing Export
 
 将 Obsidian md 文档导出不同的文件格式。
@@ -254,7 +247,7 @@ Vault 信息统计，包括文档数，文档中的字符和词数（出现在�
 
 和 Github 中的 alert 语法一样。
 
-```markdown
+```text
 > [!NOTE]
 > Useful information that users should know, even when skimming content.
 
@@ -270,6 +263,8 @@ Vault 信息统计，包括文档数，文档中的字符和词数（出现在�
 > [!CAUTION]
 > Advises about risks or negative outcomes of certain actions.
 ```
+
+效果：
 
 ![image.png](https://cdn.jsdelivr.net/gh/Bit-Part-Young/BTY-imgs/images/202401081127325.png)
 
@@ -287,18 +282,13 @@ Vault 信息统计，包括文档数，文档中的字符和词数（出现在�
 
 ## 工具
 
-### Notion notes 转 Obsidian
-
-[GitHub - connertennery/Notion-to-Obsidian-Converter: Converts exported Notion notes to work with Obsidian.](https://github.com/connertennery/Notion-to-Obsidian-Converter)
+- Notion Notes 转 Obsidian：[GitHub - connertennery/Notion-to-Obsidian-Converter: Converts exported Notion notes to work with Obsidian.](https://github.com/connertennery/Notion-to-Obsidian-Converter)
 
 
 ---
 
 ## 相关问题
 
-VSCode 复制代码到 Obsidian，每行会产生多余空格
->[从visual studio code复制代码后 产生的unicode的空格问题 - 疑问解答 - Obsidian 中文论坛](https://forum-zh.obsidian.md/t/topic/9332)
+VSCode 复制代码到 Obsidian，每行会产生多余空格：[从visual studio code复制代码后 产生的unicode的空格问题 - 疑问解答 - Obsidian 中文论坛](https://forum-zh.obsidian.md/t/topic/9332)
 
-解决方法：
-- Mac - `Command + Shift + V` 粘贴
-- Win - `Ctrl + Shift + V` 粘贴
+解决方法：Mac - `Command + Shift + V` 粘贴；Win - `Ctrl + Shift + V` 粘贴
