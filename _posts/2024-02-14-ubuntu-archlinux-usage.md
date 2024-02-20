@@ -7,7 +7,7 @@ mathjax: true
 summary: Ubuntu、Arch Linux 使用
 tags:
   - Ubuntu
-  - Archlinux
+  - ArchLinux
 categories:
   - Linux
 date: 2023-09-18 16:50:00
