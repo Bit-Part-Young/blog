@@ -46,7 +46,7 @@ password:
 
 master 上已安装的程序/软件（`cat /opt/bin/README` 查看）
 
-```python
+```text
 # Code                 Function
 ave....................Get the averages of data columns in a file
 bave...................Get the block averages of data columns in a file
@@ -181,10 +181,10 @@ ssh-keygen -t rsa
 设置服务器别名：在 `~/.ssh/config`（或 `C:\User\username\.ssh\config`）设置：
 ```bash
 Host alias
-	HostName 
-	User 
-	Port 
-	IdentityFile 
+    HostName 
+    User 
+    Port 
+    IdentityFile 
 ```
 
 
