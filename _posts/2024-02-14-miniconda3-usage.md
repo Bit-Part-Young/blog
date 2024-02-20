@@ -19,7 +19,7 @@ password:
 
 ## 介绍
 
-Miniconda 是一种 Python 环境管理工具，轻量级 Anaconda 发行版；与完整的 Anaconda 发行版相比，Miniconda 只包含了最基本的组件，体积小很多，推荐在课题组服务器中安装与使用。
+Miniconda3： Python 环境管理工具，轻量级 Anaconda 发行版；与完整的 Anaconda 发行版相比，Miniconda 只包含了最基本的组件，体积小，推荐在课题组服务器中安装与使用。
 
 ---
 
@@ -36,15 +36,16 @@ Miniconda 是一种 Python 环境管理工具，轻量级 Anaconda 发行版；�
 ### 安装
 
 ```bash
+# Linux
 wget https://mirrors.tuna.tsinghua.edu.cn/anaconda/miniconda/Miniconda3-latest-Linux-x86_64.sh
 
-# macos m1
+# macOS
 wget https://repo.anaconda.com/miniconda/Miniconda3-latest-MacOSX-arm64.sh
 
 bash Miniconda3-latest-Linux-x86_64.sh
 ```
 
-按 Enter 和输入 yes；到设置 miniconda3 安装路径时，建议自定义安装路径，如：`~/src/miniconda3`。快结束安装时，会提示（`Do you wish the installer to initialize Miniconda3`）是否 conda initialize，输入 yes，其会在 `~/.bashrc` 或 `~/.zshrc` 添加以下内容，以后每次登录可直接使用 conda。
+按 `Enter` 键、输入 `yes`；自定义设置 Miniconda3 安装路径，如：`~/src/miniconda3`。快结束安装时，会提示 `Do you wish the installer to initialize Miniconda3` 是否 `conda initialize`，输入 `yes`，其会在 `~/.bashrc` 或 `~/.zshrc` 添加以下内容，以后每次登录可直接使用 `conda`。
 
 ```bash
 # >>> conda initialize >>>
@@ -64,7 +65,8 @@ unset __conda_setup
 
 ```
 
-安装完成后，登录会默认激活 base 环境，可通过以下命令取消（建议取消）。
+安装完成后，登录会默认激活 base 环境，可通过以下命令取消（建议取消）
+
 ```bash
 conda config --set auto_activate_base false
 ```
@@ -79,15 +81,14 @@ conda config --set auto_activate_base false
 
 - conda 换源
 
->[anaconda | 镜像站使用帮助 | 清华大学开源软件镜像站 | Tsinghua Open Source Mirror](https://mirror.tuna.tsinghua.edu.cn/help/anaconda/)
+conda 默认使用官方源（conda-forge）进行 package 安装和更新，但经常下载速度较慢。可以通过更换国内镜像源（如 [清华镜像源](https://mirror.tuna.tsinghua.edu.cn/help/anaconda/)）加速下载。
 
-conda 默认使用官方源（conda-forge）进行 package 安装和更新，但经常下载速度较慢。可以通过换源（国内镜像源）加速下载。
-
-**注：有些 package 及其最新版本只能通过官方源安装（如 compilers），因此有时需留意某些 package 的安装要求。**
+>有些 package 及其最新版本只能通过官方源安装（如 compilers），因此有时需留意某些 package 的安装要求。
 
 ---
 
-备份 `~/.condarc`，在 `~/.condarc` 中添加如下内容：
+备份 `~/.condarc`，在 `~/.condarc` 中添加以下内容：
+
 ```shell
 channels:
   - defaults
@@ -108,10 +109,14 @@ custom_channels:
 
 
 查看 conda 相关设置
+
 ```bash
 conda config --show
 
 conda config --show-sources
+
+# 清除索引缓存
+conda clean -i
 ```
 
 
@@ -134,19 +139,20 @@ conda config --remove channels <CHANNELNAME>
 
 - pip 换源
 
->[pypi | 镜像站使用帮助 | 清华大学开源软件镜像站](https://mirrors.tuna.tsinghua.edu.cn/help/pypi/)
+>[pypi 清华镜像源](https://mirrors.tuna.tsinghua.edu.cn/help/pypi/)
 
+临时使用：
 
-**临时使用**
 ```bash
 pip install -i https://pypi.tuna.tsinghua.edu.cn/simple some-package
 ```
 
 ---
 
-**设为默认**：升级 pip 到最新的版本后进行配：
+设为默认：
+
 ```bash 
-python -m pip install --upgrade pip
+python -m pip install -U pip
 pip config set global.index-url https://pypi.tuna.tsinghua.edu.cn/simple
 ```
 
@@ -155,7 +161,7 @@ pip config set global.index-url https://pypi.tuna.tsinghua.edu.cn/simple
 
 ### 卸载
 
-`rm -rf miniconda3`，之后将 `~/.bashrc` 或 `~/.zshrc` 中的 `conda initialize` 语句删除或注释，`source` 或重新登录使其生效。
+`rm -rf miniconda3`，将 `~/.bashrc` 或 `~/.zshrc` 中的 `conda initialize` 语句删除或注释，`source` 或重新登录使其生效。
 
 
 
@@ -229,9 +235,11 @@ miniconda3/envs/<conda_env>/lib/pythonX.X/site-packages
 - 创建环境
 
 ```bash
-conda create -n <ENVNAME> python=3.XX
-# or
-conda env create -n <ENVNAME> -f environment.yml
+# 方式 1
+conda create -n <ENVNAME> python=3.X
+
+# 方式 2
+conda env create -f conda-env.yml
 ```
 
 - 查看已安装的虚拟环境

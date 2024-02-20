@@ -17,11 +17,6 @@ password:
 
 # Ubuntu、Arch Linux 安装与使用
 
-注：主要是双系统、虚拟机上安装、配置 Ubuntu、Arch Linux
-
-
----
-
 ## Ubuntu 使用
 
 ### 安装
@@ -31,13 +26,11 @@ password:
 - 使用 U 盘 +Rufus 软件制作启动盘
 - 关机，进入 BIOS（联想拯救者是按 F2 键），更改启动顺序，设置 U 盘为首选启动设备
 - 安装 Ubuntu，过程中手动分配磁盘空间，将 free space 主要分成 4 部分
-
     - `/boot` - 引导分区，用于存储启动加载器和一些启动时需要的文件；一般 500MB 到 1GB 足够
     - `Swap` - 该分区用作内存不足时的虚拟内存；通常为物理内存（RAM）的大小的 1 至 2 倍
     - `/` - 根分区，包含大部分系统文件；建议 50GB 及以上
     - `/home` - 该分区用于存储用户文件和设置；建议 `/` 和 `/home` 比例为 1:2 或 1:3
     - `EFI` - UEFI 固件用来存储 EFI 应用程序和驱动程序；建议 100MB 到 500MB（一般该分区已设置）
-
 - 安装完成后，系统会提示拔掉 U 盘
 
 
@@ -47,8 +40,7 @@ password:
 
 #### 换源
 
->[ubuntu | 镜像站使用帮助 | 清华大学开源软件镜像站 | Tsinghua Open Source Mirror](https://mirrors.tuna.tsinghua.edu.cn/help/ubuntu/)
-
+Ubuntu 软件源镜像：[ubuntu - 清华大学镜像](https://mirrors.tuna.tsinghua.edu.cn/help/ubuntu/)
 
 ```bash
 # 备份
@@ -80,11 +72,16 @@ Additional Drivers - Additional Drivers - 选择其中一个 NVIDIA driver
 
 #### GRUB 设置
 
+>[GRUB - Arch Linux 中文维基](https://wiki.archlinuxcn.org/zh-hans/GRUB)
+
 >[GitHub - vinceliuice/grub2-themes: Modern Design theme for Grub2](https://github.com/vinceliuice/grub2-themes)
 
 GRUB：开机引导
 
 ```bash
+# grub theme 路径
+/usr/share/grub/themes/
+
 # 获取 Windows 引导菜单名称（含单引号）
 cat /boot/grub/grub.cfg | grep 'windows'
 
@@ -104,13 +101,13 @@ sudo ./install.sh -t tela -s 2k
 
 #### 快捷键
 
-`Crtl + Alt + T` - 打开终端
-
-`Crtl + Shift + T` - 打开终端新标签页
-`Crtl + Shift + C` - 复制
-`Crtl + Shift + V` - 粘贴
-
-`Win` - 也称 Super 键，可进行程序搜索
+- `Crtl + Alt + T` - 打开终端
+- `Crtl + Shift + T` - 打开终端新标签页
+- `Crtl + Shift + C` - 复制
+- `Crtl + Shift + V` - 粘贴
+- `Ctrl + Alt + Del` - 打开睡眠、关机、重启、登出对话框
+- `Alt + F2` - 打开运行对话框
+- `Win` - 也称 Super 键，可进行程序搜索
 
 ---
 
@@ -144,9 +141,11 @@ chmod +x clash
 
 ##### 开机自启动
 
+>[systemd -  Arch Linux 中文维基](https://wiki.archlinuxcn.org/wiki/Systemd)
+
 >[Arch Linux Clash 安装配置记录](https://blog.linioi.com/posts/clash-on-arch/)
 
-创建 systemd 配置文件 `/etc/systemd/system/clash.service`
+创建 systemd 配置文件：`/etc/systemd/system/clash.service`
 
 ```bash
 [Unit]
@@ -164,7 +163,7 @@ WantedBy=multi-user.target
 
 ---
 
-相关命令
+systemd 相关命令
 
 ```bash
 # 启用 Clash 服务
@@ -204,8 +203,7 @@ sudo apt -y install gnome-tweaks
 
 ---
 
-安装 CNOME 桌面扩展
->[如何安装GNOME插件 - 知乎](https://zhuanlan.zhihu.com/p/36265103)
+安装 CNOME 桌面扩展：[如何安装GNOME插件 - 知乎](https://zhuanlan.zhihu.com/p/36265103)
 
 ```bash
 sudo apt install chrome-gnome-shell
@@ -223,7 +221,7 @@ GNOME 桌面扩展推荐：
 
 #### KDE Plasma 桌面
 
->[Linux-Tutorial/markdown-file/ubuntu-settings/Ubuntu-Create-Desktop.md at master · judasn/Linux-Tutorial · GitHub](https://github.com/judasn/Linux-Tutorial/blob/master/markdown-file/ubuntu-settings/Ubuntu-Create-Desktop.md)
+>[Ubuntu 给 Dash 添加程序图标](https://github.com/judasn/Linux-Tutorial/blob/master/markdown-file/ubuntu-settings/Ubuntu-Create-Desktop.md)
 
 >[首页 - KDE 社区](https://kde.org/zh-cn/)
 
@@ -238,9 +236,43 @@ sudo apt install kde-plasma-desktop
 sudo apt install kubuntu-desktop
 ```
 
+- style 更换
+
+
 ---
 
-style 更换
+#### SDDM 设置
+
+>[SDDM -  Arch Linux 中文维基](https://wiki.archlinuxcn.org/wiki/SDDM)
+
+sddm theme：[corners](https://github.com/aczw/sddm-theme-corners)
+
+sddm 相关命令
+
+```bash
+# sddm theme 路径
+/usr/share/sddm/themes/
+
+# 生成 sddm 示例配置文件
+sudo sddm --example-config > /etc/sddm.conf
+
+# 测试（预览）theme
+sddm-greeter --test-mode --theme <path>
+```
+
+---
+
+编辑或创建 `/etc/sddm.conf` 文件
+
+```bash
+# sddm theme
+[Theme]
+Current=corners
+
+# 虚拟键盘
+[General]
+InputMethod=
+```
 
 
 ---
@@ -261,6 +293,8 @@ sudo apt remove libreoffice-common
 sudo apt remove firefox
 ```
 
+---
+
 - snap 方式
 
 ```bash
@@ -275,6 +309,8 @@ sudo snap install alacritty --classic
 sudo snap remove <package>
 ```
 
+---
+
 - deb 方式
 
 ```bash
@@ -286,6 +322,8 @@ sudo apt remove <package>
 ```
 
 >`.deb` 是 Ubuntu 和 Debian 的程序包格式； `.rpm` 是 Red Hat 等的程序包格式
+
+---
 
 - AppImage 方式
 
@@ -354,123 +392,30 @@ dpkg-query -f '${binary:Package}\n' -W | wc -l
 
 ##### 常用软件
 
-- 快速启动工具：Rofi
-
+- 快速启动工具：Rofi（不是很好用）
 - VPN 网络代理：ClashX
-
-- 文本编辑器：vscode-insiders
-
+- 代码编辑器：vscode-insiders
 - Office 替代：WPS
-
 - 终端工具：Tabby、Alacritty
-
 - 远程服务器连接工具：Termius
-
 - 数据同步（交大服务）：交大云盘
-
 - 浏览器： Chrome
-
 - 媒体播放器：VLC
-
 - 笔记管理：Obsidian
-
 - Markdown 编辑器：Typora（安装 0.11.18 版本）
-
 - 图床：PicGo
-
 - 文献管理：Zotero
-
 - 构型可视化：VESTA、OVITO
-
 - 邮件服务：Mailspring
-
 - 截图：Snipaste
-
-- pt 下载工具：qbittorrent 或 Transmissioin
+- pt 下载工具：qBittorrent 或 Transmissioin
 
 
 ---
 
-Linux 窗口管理器：[窗口管理器 -  Arch Linux 中文维基](https://wiki.archlinuxcn.org/zh/%E7%AA%97%E5%8F%A3%E7%AE%A1%E7%90%86%E5%99%A8)
+##### 具体软件安装与设置
 
-
-```bash
-# 查看当前 shell
-echo $0
-
-# 修改 root用户的默认 shell
-sudo chsh -s /usr/bin/zsh root
-
-# 设置 root 密码
-sudo passwd root
-```
-
-
-打开微信
->[安装成功了，怎么打开？也没有说明 · Issue #334 · zq1997/deepin-wine · GitHub](https://github.com/zq1997/deepin-wine/issues/334)
-
-`Ctrl + Alt + Del` - 打开睡眠、关机、重启、登出对话框
-
-`Alt + F2` - 打开运行对话框
-
-更改 sddm theme
->[GitHub - aczw/sddm-theme-corners: customizable SDDM theme that puts stuff on your screen corners](https://github.com/aczw/sddm-theme-corners)
-
-ubuntu kde 关闭开机时的虚拟键盘：[KDE Plasma, virtual keyboard on login - Ask Ubuntu](https://askubuntu.com/questions/1445190/kde-plasma-virtual-keyboard-on-login)
-
-编辑或创建 `/etc/sddm.conf` 文件
-```bash
-# sddm theme
-[Theme]
-Current=corners
-
-# 虚拟键盘
-[General]
-InputMethod=
-```
-
-
-sddm theme 路径：`/usr/share/sddm/themes/`
-grub theme 路径：`/usr/share/grub/themes/`
-
->[SDDM -  Arch Linux 中文维基](https://wiki.archlinuxcn.org/wiki/SDDM)
-
->[systemd -  Arch Linux 中文维基](https://wiki.archlinuxcn.org/wiki/Systemd)
-
->[StrongSwan -  Arch Linux 中文维基](https://wiki.archlinuxcn.org/wiki/StrongSwan)
-
->[OpenSSH -  Arch Linux 中文维基](https://wiki.archlinuxcn.org/wiki/OpenSSH)
-
->[目录 -  Arch Linux 中文维基](https://wiki.archlinuxcn.org/wiki/%E7%9B%AE%E5%BD%95)
-
-```bash
-# 生成 sddm 配置文件
-sudo sddm --example-config > /etc/sddm.conf
-
-# 测试（预览）theme
-sddm-greeter --test-mode --theme <path>
-```
-
----
-
-WPS 界面中文设置：[Linux 英文系统下，切换wps界面语言为中文 · GitHub](https://gist.github.com/YcSmile/039024e79b9d7dca38e80fdca7890620)
-
----
-
-在终端用默认程序打开文件
-```bash
-open file
-```
-
----
-
-Tabby 设置
-
-设置 - 终端 - 鼠标，鼠标右键点击设置为 " 粘贴 "；剪贴板，勾选 " 选中时复制 "
-
----
-
-Alacritty 设置
+###### Alacritty 设置
 
 >[GitHub - tmcdonell/config-alacritty: Alacrity configuration](https://github.com/tmcdonell/config-alacritty)
 
@@ -489,7 +434,9 @@ window:
 
 ---
 
-vlc 打开时报错：[vlc doesn't work after \`sudo snap install vlc\` - Ask Ubuntu](https://askubuntu.com/questions/1278422/vlc-doesnt-work-after-sudo-snap-install-vlc)
+###### VLC
+
+VLC 打开时报错：[vlc doesn't work after \`sudo snap install vlc\` - Ask Ubuntu](https://askubuntu.com/questions/1278422/vlc-doesnt-work-after-sudo-snap-install-vlc)
 
 ```bash
 sudo rm /var/cache/fontconfig/* 
@@ -498,6 +445,8 @@ fc-cache -r
 ```
 
 ---
+
+###### Transmission
 
 ```bash
 # cmake 配置时，若出现 curl 或 openssl 相关报错
@@ -519,17 +468,22 @@ sudo cmake --install .
 
 ---
 
-PicGo 安装
+###### PicGo 安装
 
 ```bash
 wget https://picgo-release.molunerfinn.com/2.4.0-beta.6/picgo_2.4.0-beta.6_amd64.snap
 
 sudo snap install --dangerous picgo_2.4.0-beta.6_amd64.snap
+
+# 或直接 snap 安装
 ```
+
 
 ---
 
-deepin 版微信安装
+###### deepin 版微信安装
+
+打开微信：[安装成功了，怎么打开？也没有说明 · Issue #334 · zq1997/deepin-wine · GitHub](https://github.com/zq1997/deepin-wine/issues/334)
 
 ```bash
 wget -O- https://deepin-wine.i-m.dev/setup.sh | sh
@@ -537,9 +491,10 @@ wget -O- https://deepin-wine.i-m.dev/setup.sh | sh
 sudo apt-get install com.qq.weixin.deepin
 ```
 
+
 ---
 
-Linux 本地访问交大云盘
+###### Linux 本地访问交大云盘
 
 >[开始 | JboxWebdav 说明文档](https://1357310795.github.io/JboxWebdav/start/)
 
@@ -553,6 +508,14 @@ rclone config create jbox webdav url=http://127.0.0.1:65472/ vendor=other --non-
 # 启动 Rclone 挂载 需要映射到一个空文件夹
 rclone mount jbox: /home/yangsl/jbox --vfs-cache-mode=minimal
 ```
+
+
+---
+
+###### 其他
+
+- Tabby 相关设置：设置 - 终端 - 鼠标，鼠标右键点击设置为 " 粘贴 "；剪贴板，勾选 " 选中时复制 "
+- WPS 界面中文设置：[Linux 英文系统下，切换wps界面语言为中文 · GitHub](https://gist.github.com/YcSmile/039024e79b9d7dca38e80fdca7890620)
 
 
 ---
@@ -571,19 +534,19 @@ rclone mount jbox: /home/yangsl/jbox --vfs-cache-mode=minimal
 
 #### 字体安装
 
->执行命令后需重启生效
-
-##### 中文字体
-
->[GitHub - atelier-anchor/smiley-sans: 得意黑 Smiley Sans：一款在人文观感和几何特征中寻找平衡的中文黑体](https://github.com/atelier-anchor/smiley-sans)
+- 中文字体：[得意黑](https://github.com/atelier-anchor/smiley-sans)
+- 英文字体： [Nerd Fonts](https://github.com/ryanoasis/nerd-fonts)（主要下载 Meslo 或 Hack）
 
 ```bash
 # ttf 字体
 sudo cp <font>.ttf /usr/share/fonts/truetype
 # otf 字体
 sudo cp <font>.otf /usr/share/fonts/opentype
+# 或
+sudo cp *.ttf /usr/share/fonts
 
 # 更新字体缓存
+# 执行命令后需重启生效
 sudo fc-cache -f -v
 
 # 查看字体
@@ -593,59 +556,48 @@ fc-list :lang=zh
 ```
 
 
----
-
-##### Nerd Font 系列
-
-```bash
-# Hack Nerd Font 字体
-wget https://github.com/ryanoasis/nerd-fonts/releases/download/v3.1.1/Hack.tar.xz
-
-# Meslo Nerd Font 字体
-wget https://github.com/ryanoasis/nerd-fonts/releases/download/v3.1.1/Meslo.tar.xz
-
-sudo cp *.ttf /usr/share/fonts
-
-sudo fc-cache -f -v
-```
-
-
----
-
-##### 字体设置
-
-- 系统设置： Settings - Appearance - Fonts
-
-- Chrome 浏览器设置：Settings - Appearance - Customize font
+- 字体设置
+	- 系统设置： Settings - Appearance - Fonts
+	- Chrome 浏览器设置：Settings - Appearance - Customize font
+	- Obsidian 设置：设置 - 外观 - 字体 - 界面、正文、代码字体
 
 
 ---
 
 #### 其他
 
-Windows、Linux 双系统时，Windows 盘符 及 U 盘的路径为 `/media/username/`
+- Windows、Linux 双系统时，Windows 盘符 及 U 盘的路径为 `/media/username/`
+- KDE 任务栏应用程序图标大小设置：相应位置右键 - Enter Edit Mode - 调整 Panel height
+- KDE 任务栏系统托盘（System Tray）图标大小设置：相应位置右键 - Configure System Tray - General - Panal icon size
+- Linux 相关程序介绍：[目录 -  Arch Linux 中文维基](https://wiki.archlinuxcn.org/wiki/%E7%9B%AE%E5%BD%95)、[StrongSwan](https://wiki.archlinuxcn.org/wiki/StrongSwan)、[OpenSSH](https://wiki.archlinuxcn.org/wiki/OpenSSH)、[窗口管理器](https://wiki.archlinuxcn.org/zh/%E7%AA%97%E5%8F%A3%E7%AE%A1%E7%90%86%E5%99%A8)
 
 ---
 
-KDE 任务栏应用程序图标大小设置：相应位置右键 - Enter Edit Mode - 调整 Panel height
-
-KDE 任务栏系统托盘（System Tray）图标大小设置：相应位置右键 - Configure System Tray - General - Panal icon size
+相关命令
 
 ```bash
+# 在终端用默认程序打开文件或 URL
+open file
+open URL
+
 # 查看 GPU 信息
 lspci | grep -i nvidia
 
 # 查看显示器信息
 xrandr
-```
 
-
-```bash
 # 查看 shell
 cat /etc/shells
 
-# 将 默认 shell 设为 zsh
+# 查看当前 shell
+echo $0
+
+# 默认 shell 设置
 chsh -s /bin/zsh
+sudo chsh -s /usr/bin/zsh root
+
+# 设置 root 密码
+sudo passwd root
 ```
 
 
@@ -654,13 +606,9 @@ chsh -s /bin/zsh
 
 ### 相关问题
 
-#### 用户无 sudo 权限
+- 用户无 sudo 权限
 
-问题：
-
-```bash
-xxx is not in the sudoers file
-```
+问题：`xxx is not in the sudoers file`
 
 解决方法：切换到 root 用户，修改 `/etc/sudoers` 内容
 
@@ -672,6 +620,8 @@ xxx    ALL=(ALL:ALL) ALL
 ```
 
 ---
+
+- Ubuntu KDE 关闭开机时的虚拟键盘：[KDE Plasma, virtual keyboard on login - Ask Ubuntu](https://askubuntu.com/questions/1445190/kde-plasma-virtual-keyboard-on-login)
 
 - [ ] 触控板，如何右键？
 
@@ -701,7 +651,7 @@ WIP…
 
 #### 换源
 
->[archlinux | 镜像站使用帮助 | 清华大学开源软件镜像站](https://mirrors.tuna.tsinghua.edu.cn/help/archlinux/)
+Arch Linux 软件源镜像：[archlinux - 清华大学镜像](https://mirrors.tuna.tsinghua.edu.cn/help/archlinux/)
 
 ```bash
 # 备份
@@ -865,7 +815,7 @@ bash -c "$(wget -O - https://apt.llvm.org/llvm.sh)"
 ### cmake
 
 ```bash
-sudo apt-get install cmake
+sudo apt install cmake
 ```
 
 
@@ -950,8 +900,7 @@ yay -S voro++
 # /usr/lib
 ```
 
->无 root 权限时，需修改 `config.mk` 文件中的 `PREFIX` 内容
-`PREFIX=${HOME}/src/voro++`，再编译安装
+>无 root 权限时，需修改 `config.mk` 文件中的 `PREFIX` 内容 `PREFIX=${HOME}/src/voro++`，再编译安装
 
 
 ---
@@ -1015,8 +964,8 @@ sudo pacman -S protobuf
 
 >[https://blog.csdn.net/weixin_42487488/article/details/115066980](https://blog.csdn.net/weixin_42487488/article/details/115066980)
 
-
 Intel® oneAPI Base Toolkit 2024 版包含的东西
+
 ```text
 Intel® oneAPI Collective Communications Library
 Intel® oneAPI Data Analytics Library
@@ -1035,6 +984,7 @@ Optional: Intel® FPGA Add-on for oneAPI Base Toolkit
 ```
 
 Intel® oneAPI HPC Toolkit 2024 版包含的东西
+
 ```text
 # 缺少 C++ Compiler Classic
 Intel® oneAPI DPC++/C++ Compiler (separate download required)
@@ -1048,6 +998,7 @@ Intel® Trace Analyzer and Collector
 ---
 
 安装 Intel® oneAPI Base Toolkit 和 Intel® oneAPI HPC Toolkit（先安 Base，再安 HPC）
+
 ```bash
 # 下载 Offline 安装版本
 wget ...
@@ -1060,8 +1011,8 @@ sudo sh ./l_HPCKit_p_XXX_offline.sh
 source /opt/intel/oneapi/setvars.sh intel64
 ```
 
-
 检查
+
 ```bash
 icc -v
 icpc -v
@@ -1073,17 +1024,12 @@ icx -v
 icpx -v
 ```
 
+---
 
 - Intel oneAPI 在官网只能下载最新版本；官网未对 Ubuntu23.04 进行测试；旧版下载：[intel](https://get.hpc.dev/vault/intel/?sort=name&order=desc)
 - Intel-oneAPI 2024 版开始没有了 icc 和 icpc
 - VASP 5.4.4 和 6.3.0 版本编译用到的编译器是 icc icpc mpiifort
-
-
----
-
-Intel oneAPI 卸载
-
->[Uninstall oneAPI Toolkits and Components](https://www.intel.com/content/www/us/en/docs/oneapi/installation-guide-linux/2023-1/uninstall-oneapi-toolkits-and-components.html)
+- Intel oneAPI 卸载：[Uninstall oneAPI Toolkits and Components](https://www.intel.com/content/www/us/en/docs/oneapi/installation-guide-linux/2023-1/uninstall-oneapi-toolkits-and-components.html)
 
 ```bash
 cd /opt/intel/oneapi/installer
@@ -1112,25 +1058,16 @@ sudo ./installer
 
 ---
 
-虚拟机安装增强功能：
-
-设备 - 安装增强功能；打开 iso 镜像文件，右键运行 `autorun.sh` 文件
+虚拟机安装增强功能：设备 - 安装增强功能；打开 iso 镜像文件，右键运行 `autorun.sh` 文件
 
 
 ---
 
 ### 相关问题
 
-Ubuntu2204 的 Terminal 无法打开
+Ubuntu2204 的 Terminal 无法打开：[VirtualBox\_Ubuntu22.10\_Terminal无法打开\_虚拟机打不开终端\_gt29的博客-CSDN博客](https://blog.csdn.net/weixin_43959807/article/details/128872860)
 
->[VirtualBox\_Ubuntu22.10\_Terminal无法打开\_虚拟机打不开终端\_gt29的博客-CSDN博客](https://blog.csdn.net/weixin_43959807/article/details/128872860)
-
-
----
-
-#### 虚拟机使用主机代理
-
->[Virtualbox+Uubntu16.04 NAT模式下使用宿主机代理上网 - 水中墨色 - 博客园](https://www.cnblogs.com/veraland/p/13490217.html)
+虚拟机使用主机代理：[Virtualbox+Uubntu16.04 NAT模式下使用宿主机代理上网 - 水中墨色 - 博客园](https://www.cnblogs.com/veraland/p/13490217.html)
 
 
 ---
