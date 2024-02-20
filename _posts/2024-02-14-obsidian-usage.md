@@ -8,7 +8,7 @@ summary: Obsidian 使用
 tags:
   - obsidian
 categories:
-  - 科研工具
+  - Win 软件
 date: 2023-07-26 15:00:00
 abbrlink: 4661
 password:
@@ -133,7 +133,7 @@ obsidian LaTeX 相关插件
 
 ### 外观
 
-推荐使用 `Blut Topaz` 外观主题。
+推荐使用 `Blut Topaz`、`Border`（较卡顿）主题。
 
 效果图：
 

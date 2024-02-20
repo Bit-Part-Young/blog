@@ -7,9 +7,9 @@ mathjax: true
 summary: VSCode 常用插件
 tags:
   - VSCode
-categories:
   - 编程
-  - 科研工具
+categories:
+  - Win 软件
 date: 2022-08-26 18:52:37
 abbrlink: 18925
 password:

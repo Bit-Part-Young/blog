@@ -8,7 +8,7 @@ summary: Windows 常用软件
 tags:
   - 软件
 categories:
-  - 科研工具
+  - Win 软件
 date: 2023-07-10 15:00:00
 abbrlink: 40062
 password:

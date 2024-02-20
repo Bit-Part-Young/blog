@@ -9,7 +9,7 @@ tags:
   - Chrome
   - 油猴
 categories:
-  - 科研工具
+  - Win 软件
 date: 2023-05-05 18:30:30
 abbrlink: 31268
 password:
