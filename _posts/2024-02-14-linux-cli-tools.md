@@ -30,11 +30,7 @@ password:
 - 源码安装与编译
 
 
----
-
-### 参考资料
-
->[GitHub - ibraheemdev/modern-unix: A collection of modern/faster/saner alternatives to common unix commands.](https://github.com/ibraheemdev/modern-unix)
+参考资料：[GitHub - ibraheemdev/modern-unix: A collection of modern/faster/saner alternatives to common unix commands.](https://github.com/ibraheemdev/modern-unix)
 
 
 
