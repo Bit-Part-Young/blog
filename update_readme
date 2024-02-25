@@ -2,9 +2,9 @@
 
 # 从 Obsidian md 文档中更新 hexo-demo 的 README.md 文档
 
-readme_fn=README.md
-repo_path=$HOME/scripts/hexo-demo
-readme_path=${repo_path}/${readme_fn}
+readme_fn="README.md"
+repo_path="$HOME/scripts/sites/hexo-demo"
+readme_path="${repo_path}/${readme_fn}"
 
 obsd_md_path="${HOME}/scripts/obsidian-md"
 if [[ $HOSTNAME =~ "DESKTOP" ]]; then
