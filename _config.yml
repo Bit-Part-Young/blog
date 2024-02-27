@@ -14,7 +14,7 @@ timezone:
 # jekyll-seo-tag settings › https://github.com/jekyll/jekyll-seo-tag/blob/master/docs/usage.md
 # ↓ --------------------------
 
-title: Nobody's Blog # the main title
+title: Note Blog # the main title
 
 tagline: Seek Another Land # it will display as the sub-title
 
