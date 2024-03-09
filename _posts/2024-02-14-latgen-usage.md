@@ -1,10 +1,11 @@
 ---
 title: latgen 安装与使用
 top: false
-cover: false
+cover:
 toc: true
 mathjax: true
 summary: latgen 安装与使用
+description: latgen 安装与使用
 tags:
   - 结构建模
   - latgen
