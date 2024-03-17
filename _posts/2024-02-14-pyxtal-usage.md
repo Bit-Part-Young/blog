@@ -2,11 +2,12 @@
 title: PyXtal 安装与使用
 top: false
 pin: false
-cover: false
+cover:
 toc: true
 mathjax: true
 math: true
 summary: PyXtal 安装与使用
+description: PyXtal 安装与使用
 tags:
   - 模型构建
   - PyXtal

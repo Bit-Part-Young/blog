@@ -23,6 +23,8 @@ password:
 
 Datafames
 
+>[GitHub - bkamins/Julia-DataFrames-Tutorial: A tutorial on Julia DataFrames package](https://github.com/bkamins/Julia-DataFrames-Tutorial)
+
 ```julia
 # 读取 csv 文件
 using CSV
@@ -48,6 +50,49 @@ rename!(df, :ColName => :NewColName)
 ```
 
 
+VSCode 插件：Julia、Julia Formatter
+
+>[GitHub - carstenbauer/JuliaUCL24: Julia for HPC Course @ UCL ARC](https://github.com/carstenbauer/JuliaUCL24)
+
+>[GitHub - mfherbst/julia-for-materials: Material of the seminar "Julia for Materials Modelling"](https://github.com/mfherbst/julia-for-materials)
+
+>[GitHub - Datseris/whyjulia-manifesto: Why Julia - A Manifesto.](https://github.com/Datseris/whyjulia-manifesto)
+
+
+CLI 生成
+>[GitHub - comonicon/Comonicon.jl: Your best CLI generator in JuliaLang](https://github.com/comonicon/Comonicon.jl)
+
+
+
+cheatsheet
+>[The Fast Track to Julia](https://cheatsheet.juliadocs.org/)
+
+高性能计算
+>[GitHub - carstenbauer/JuliaHLRS22: Julia for High Performance Computing Course @ HLRS](https://github.com/carstenbauer/JuliaHLRS22)
+
+>[GitHub - carstenbauer/JuliaHLRS23: Introduction to Julia for High Performance Computing Course @ HLRS](https://github.com/carstenbauer/JuliaHLRS23)
+
+>[GitHub - cpfiffer/julia-bootcamp-2022](https://github.com/cpfiffer/julia-bootcamp-2022)
+
+Doc 生成
+>[GitHub - JuliaDocs/Documenter.jl: A documentation generator for Julia.](https://github.com/JuliaDocs/Documenter.jl)
+
+
+>[GitHub - JuliaMolSim/Libxc.jl: Julia bindings to the libxc library for exchange-correlation functionals](https://github.com/JuliaMolSim/Libxc.jl)
+
+
+>[GitHub - omlins/julia-gpu-course: GPU Programming with Julia - course at the Swiss National Supercomputing Centre (CSCS), ETH Zurich](https://github.com/omlins/julia-gpu-course)
+
+
+>[GitHub - adrhill/julia-ml-course: Julia programming for Machine Learning course at TU Berlin](https://github.com/adrhill/julia-ml-course)
+
+
+>[course\_julia\_day/09\_Useful\_Packages.ipynb at master · mfherbst/course\_julia\_day · GitHub](https://github.com/mfherbst/course_julia_day/blob/master/09_Useful_Packages.ipynb)
+
+元素周期表
+>[GitHub - JuliaPhysics/PeriodicTable.jl: Periodic Table for Julians! :fire:](https://github.com/JuliaPhysics/PeriodicTable.jl)
+
+Julia 的 ASE package 没有 Atoms 的 property
 
 DFTK
 >[GitHub - JuliaMolSim/DFTK.jl: Density-functional toolkit](https://github.com/JuliaMolSim/DFTK.jl)
@@ -57,16 +102,18 @@ DataFrames
 
 >[GitHub - bkamins/Julia-DataFrames-Tutorial: A tutorial on Julia DataFrames package](https://github.com/bkamins/Julia-DataFrames-Tutorial)
 
-Plots
->[Home · Plots](https://docs.juliaplots.org/stable/)
 
 
-OhMyREPL
+OhMyREPL：美化 Julia 的 REPL
 >[GitHub - KristofferC/OhMyREPL.jl: Syntax highlighting and other enhancements for the Julia REPL](https://github.com/KristofferC/OhMyREPL.jl)
 
 
 IJulia
 
+
+绘图相关：
+Plots
+>[Home · Plots](https://docs.juliaplots.org/stable/)
 
 PyPlot
 >[GitHub - JuliaPy/PyPlot.jl: Plotting for Julia based on matplotlib.pyplot](https://github.com/JuliaPy/PyPlot.jl)
@@ -74,7 +121,3 @@ PyPlot
 
 Makie
 >[GitHub - MakieOrg/Makie.jl: Interactive data visualizations and plotting in Julia](https://github.com/MakieOrg/Makie.jl)
-
-
-JuliaFormatter
->[GitHub - domluna/JuliaFormatter.jl: An opinionated code formatter for Julia. Plot twist - the opinion is your own.](https://github.com/domluna/JuliaFormatter.jl)

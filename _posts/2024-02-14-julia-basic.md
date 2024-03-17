@@ -40,6 +40,8 @@ readlines()
 ```
 
 
+格式化：JuliaFormatter
+
 
 ```julia
 typeof()
@@ -127,6 +129,8 @@ using ModuleName: x, y
 
 ### 参考资料
 
+>[GitHub - KristofferC/OhMyREPL.jl: Syntax highlighting and other enhancements for the Julia REPL](https://github.com/KristofferC/OhMyREPL.jl)
+
 Julia 科研绘图
 >[GitHub - liuyxpp/MakiePublication.jl: A Julia package for producing publication quality figures based on Makie.jl.](https://github.com/liuyxpp/MakiePublication.jl)
 
@@ -151,20 +155,7 @@ julia 与其他语言的差异
 
 ## 安装
 
-```bash
-# linux
-wget https://mirror.tuna.tsinghua.edu.cn/julia-releases/bin/linux/x64/1.9/julia-1.9-latest-linux-x86_64.tar.gz
-
-# mac x64
-wget https://mirror.tuna.tsinghua.edu.cn/julia-releases/bin/mac/x64/1.9/julia-1.9-latest-mac64.tar.gz
-
-# mac arch64
-wget https://mirror.tuna.tsinghua.edu.cn/julia-releases/bin/mac/aarch64/1.9/julia-1.9-latest-macaarch64.tar.gz
-
-tar -xvzf julia-1.9.X-*.tar.gz
-
-ln -s $HOME/src/julia-1.9.X/bin/julia $HOME/bin
-```
+- 从 [Index of /julia-releases/bin/ - 清华大学镜像站](https://mirror.tuna.tsinghua.edu.cn/julia-releases/bin/)、[Download Julia](https://julialang.org/downloads/) 下载对应操作系统对应版本的 Julia 二进制版本，解压，设置软链接
 
 
 ---
@@ -225,13 +216,13 @@ shell>
 ### 脚本运行
 
 ```bash
-julia myscript.jl
+julia script.jl
 
 # 指定环境从命令行运行脚本
-julia --project=. myscript.jl
+julia --project=. script.jl
 
 # REPL下
-julia> include("myscript.jl")
+julia> include("script.jl")
 ```
 
 

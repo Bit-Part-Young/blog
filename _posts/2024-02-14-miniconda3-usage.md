@@ -2,11 +2,12 @@
 title: Miniconda3 安装与使用
 top: false
 pin: false
-cover: false
+cover:
 toc: true
 mathjax: true
 math: true
 summary: Miniconda3 安装与使用
+description: Miniconda3 安装与使用
 tags:
   - Miniconda3
   - Python
@@ -392,7 +393,7 @@ pip install -U numpy
 
 ### 用 venv 创建虚拟环境
 
-使用 `venv` 创建轻量级 " 虚拟环境 "
+使用 `venv` 创建轻量级 “ 虚拟环境 ”
 
 ```bash
 # 创建虚拟环境

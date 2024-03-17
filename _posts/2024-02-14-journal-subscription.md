@@ -1,10 +1,11 @@
 ---
 title: 期刊订阅
 top: false
-cover: false
+cover:
 toc: true
 mathjax: true
 summary: 期刊订阅
+description: 期刊订阅
 tags:
   - 期刊订阅
 categories:

@@ -2,11 +2,12 @@
 title: Matplotlib
 top: false
 pin: false
-cover: false
+cover:
 toc: true
 mathjax: true
 math: true
 summary: Matplotlib
+description: Matplotlib
 tags:
   - Matplotlib
   - Python

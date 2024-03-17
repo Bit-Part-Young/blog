@@ -2,18 +2,19 @@
 title: Ubuntu、Arch Linux 使用
 top: false
 pin: false
-cover: false
+cover:
 toc: true
 mathjax: true
 math: true
 summary: Ubuntu、Arch Linux 使用
+description: Ubuntu、Arch Linux 使用
 tags:
   - Ubuntu
   - ArchLinux
 categories:
   - Linux
 date: 2023-09-18 16:50:00
-abbrlink: "14224"
+abbrlink: 14224
 password:
 ---
 
@@ -42,7 +43,12 @@ password:
 
 #### 换源
 
-Ubuntu 软件源镜像：[ubuntu - 清华大学镜像](https://mirrors.tuna.tsinghua.edu.cn/help/ubuntu/)
+- 修改软件源以加速 package 下载
+- 镜像源文件:
+	- Debian/Ubuntu - `/etc/apt/sources.list`；Ubuntu 软件源镜像：[ubuntu - 清华大学镜像](https://mirrors.tuna.tsinghua.edu.cn/help/ubuntu/)
+	- Fedora/RHEL/CentOS - `/etc/yum.repos.d/` 或 `/etc/dnf/dnf.conf`
+	- Arch Linux - `/etc/pacman.d/mirrorlist`
+
 
 ```bash
 # 备份
@@ -281,8 +287,6 @@ InputMethod=
 
 #### package 安装
 
->[Install Linux apps using the Snap Store | Snapcraft](https://snapcraft.io/store)
-
 - apt 方式
 
 ```bash
@@ -290,14 +294,13 @@ sudo apt install <package>
 
 # 卸载 libreoffice
 sudo apt remove libreoffice-common
-# 卸载 firefox 
-# Linux 中原生的 firefox 不完整
+# 卸载 firefox Linux 中原生的 firefox 不完整
 sudo apt remove firefox
 ```
 
 ---
 
-- snap 方式
+- snap 方式：[Install Linux apps using the Snap Store | Snapcraft](https://snapcraft.io/store)
 
 ```bash
 sudo snap install <package>
@@ -313,7 +316,7 @@ sudo snap remove <package>
 
 ---
 
-- deb 方式
+- deb 方式：`.deb` 是 Ubuntu 和 Debian 的程序包格式； `.rpm` 是 Red Hat 等的程序包格式
 
 ```bash
 sudo apt install ./<package>.deb
@@ -322,8 +325,6 @@ sudo dpkg -i <package>
 # 删除 package
 sudo apt remove <package>
 ```
-
->`.deb` 是 Ubuntu 和 Debian 的程序包格式； `.rpm` 是 Red Hat 等的程序包格式
 
 ---
 
@@ -338,16 +339,14 @@ chmod +x <package>.AppImage
 rm <package>.AppImage
 ```
 
-可能会出现以下报错内容
-
+可能会出现以下报错内容：
 ```bash
 dlopen(): error loading libfuse.so.2 
 AppImages require FUSE to run. 
 You might still be able to extract the contents of this AppImage
 ```
 
-解决方法
-
+解决方法：
 ```bash
 sudo apt update
 sudo apt install libfuse2
@@ -360,9 +359,10 @@ sudo apt install libfuse2
 
 >[Ubuntu apt-get彻底卸载软件包\_apt卸载包\_享学IT的博客-CSDN博客](https://blog.csdn.net/get_set/article/details/51276609)
 
-`apt-cache` - 搜索、查看和管理 package 缓存
 
 ```bash
+apt-cache  # 搜索、查看和管理 package 缓存
+
 # 卸载 package 及删除其配置文件
 sudo apt --purge remove <package>
 sudo apt purge <package>
@@ -548,8 +548,7 @@ sudo cp <font>.otf /usr/share/fonts/opentype
 # 或
 sudo cp *.ttf /usr/share/fonts
 
-# 更新字体缓存
-# 执行命令后需重启生效
+# 更新字体缓存 或 直接重新登录生效
 sudo fc-cache -f -v
 
 # 查看字体
@@ -616,11 +615,9 @@ ifconfig
 
 ### 相关问题
 
-- 用户无 sudo 权限
-
-问题：`xxx is not in the sudoers file`
-
-解决方法：切换到 root 用户，修改 `/etc/sudoers` 内容
+- 用户无 sudo 权限：
+	- 问题：`xxx is not in the sudoers file`
+	- 解决方法：切换到 root 用户，修改 `/etc/sudoers` 内容
 
 ```bash
 # User privilege specification
@@ -629,9 +626,13 @@ root    ALL=(ALL:ALL) ALL
 xxx    ALL=(ALL:ALL) ALL
 ```
 
----
-
 - Ubuntu KDE 关闭开机时的虚拟键盘：[KDE Plasma, virtual keyboard on login - Ask Ubuntu](https://askubuntu.com/questions/1445190/kde-plasma-virtual-keyboard-on-login)
+
+- 双系统 Win 比 Ubuntu 慢 8 小时：[怎样解决Windows10时间快和Ubuntu时间差问题？ - 知乎](https://www.zhihu.com/question/46525639)
+
+```bash
+timedatectl set-local-rtc 1
+```
 
 - [ ] 触控板，如何右键？
 
@@ -972,9 +973,12 @@ sudo pacman -S protobuf
 
 ### Intel oneAPI
 
->[https://blog.csdn.net/weixin_42487488/article/details/115066980](https://blog.csdn.net/weixin_42487488/article/details/115066980)
+- 参考：[安装 Intel® oneAPI Base Toolkit 和 Intel® oneAPI HPC](https://blog.csdn.net/weixin_42487488/article/details/115066980)
+- Intel-oneAPI 中的 BLAS 和 LAPACK 库路径：`intel/oneapi/mkl/<version>/lib/intel64`
+- Intel oneAPI 在官网只能下载最新版本；官网未对 Ubuntu23.04 进行测试；旧版下载：[Intel](https://get.hpc.dev/vault/intel/?sort=name&order=desc)
+- Intel-oneAPI 2024 版开始没有了 icc 和 icpc
 
-Intel® oneAPI Base Toolkit 2024 版包含的东西
+- Intel® oneAPI Base Toolkit 2024 版包含的东西
 
 ```text
 Intel® oneAPI Collective Communications Library
@@ -993,7 +997,7 @@ Intel® VTune™ Profiler
 Optional: Intel® FPGA Add-on for oneAPI Base Toolkit
 ```
 
-Intel® oneAPI HPC Toolkit 2024 版包含的东西
+- Intel® oneAPI HPC Toolkit 2024 版包含的东西
 
 ```text
 # 缺少 C++ Compiler Classic
@@ -1004,10 +1008,9 @@ Intel® MPI Library
 Intel® Trace Analyzer and Collector
 ```
 
-
 ---
 
-安装 Intel® oneAPI Base Toolkit 和 Intel® oneAPI HPC Toolkit（先安 Base，再安 HPC）
+- 安装 Intel® oneAPI Base Toolkit 和 Intel® oneAPI HPC Toolkit（先 Base，后 HPC）
 
 ```bash
 # 下载 Offline 安装版本
@@ -1021,7 +1024,7 @@ sudo sh ./l_HPCKit_p_XXX_offline.sh
 source /opt/intel/oneapi/setvars.sh intel64
 ```
 
-检查
+- 检查
 
 ```bash
 icc -v
@@ -1036,8 +1039,6 @@ icpx -v
 
 ---
 
-- Intel oneAPI 在官网只能下载最新版本；官网未对 Ubuntu23.04 进行测试；旧版下载：[intel](https://get.hpc.dev/vault/intel/?sort=name&order=desc)
-- Intel-oneAPI 2024 版开始没有了 icc 和 icpc
 - VASP 5.4.4 和 6.3.0 版本编译用到的编译器是 icc icpc mpiifort
 - Intel oneAPI 卸载：[Uninstall oneAPI Toolkits and Components](https://www.intel.com/content/www/us/en/docs/oneapi/installation-guide-linux/2023-1/uninstall-oneapi-toolkits-and-components.html)
 

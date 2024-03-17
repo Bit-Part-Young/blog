@@ -2,11 +2,12 @@
 title: Linux 命令行工具
 top: false
 pin: false
-cover: false
+cover:
 toc: true
 mathjax: true
 math: true
 summary: Linux 命令行工具
+description: Linux 命令行工具
 tags:
   - CLI
 categories:
@@ -40,7 +41,7 @@ password:
 
 ### zsh
 
-- 功能：命令自动补全、高亮、建议；简化 git 命令；`x` 解压任意格式压缩文件；`z` 路径快速跳转等）
+- 提升终端使用体验。功能：命令自动补全、高亮、建议；简化 git 命令，git 状态可视化；`x` 解压任意格式压缩文件；`z` 路径快速跳转等）
 - master、manager 上没有 zsh；Pi 和思源一号有 zsh，版本较老；
 - zsh 系列插件：[awesome-zsh-plugins](https://github.com/unixorn/awesome-zsh-plugins)
 - 管理 zsh 配置：[ohmyzsh](https://github.com/ohmyzsh/ohmyzsh)
@@ -49,57 +50,108 @@ password:
 
 ---
 
-#### Linux 端安装配置 zsh
+#### 安装
+
+- Ubuntu: `sudo apt install zsh`
+- Arch Linux: `sudo pacman -S zsh`
+
+---
+
+- 源码编译：依赖 ncurses；[Building Zsh from Source and Configuring It on CentOS - jdhao's digital space](https://jdhao.github.io/2018/10/13/centos_zsh_install_use/)
+
+编译 ncurses
 
 ```bash
-############ 安装 zsh ############
-# Ubuntu
-sudo apt install zsh
-# Arch Linux
-sudo pacman -S zsh
+wget https://ftp.gnu.org/pub/gnu/ncurses/ncurses-6.4.tar.gz --no-check-certificate
+
+./configure --prefix=${HOME}/local CXXFLAGS="-fPIC" CFLAGS="-fPIC"
+
+make -j && make install
+```
+
+---
+
+编译 zsh
+
+```bash
+wget https://sourceforge.net/projects/zsh/files/zsh/5.9/zsh-5.9.tar.xz/download -O zsh-5.9.tar.xz --no-check-certificate
+
+./configure --prefix="${HOME}/local" CPPFLAGS="-I${HOME}/local/include" LDFLAGS="-L${HOME}/local/lib"
+
+make -j && make install
+```
+
+---
+
+设置 zsh 为默认 shell：；无 root 权限：
+
+```bash
+# 有 root 权限
+chsh -s /bin/zsh
+
+# 无 root 权限 在 ~/.bashrc_profile 添加以下内容（不建议）
+export PATH=$HOME/bin:$PATH
+export SHELL=`which zsh`
+[ -f "$SHELL" ] && exec "$SHELL" -l
+```
+
+---
+
+- Windows：
+	- 两种方式：WSL+zsh，git bash+zsh：[Windows高效开发环境配置（一） - 北鱼扶摇](https://ifuyao.com/blog/install-zsh-and-oh-my-zsh-in-windows-git-bash/)、[在 Windows 中使用 Bash shell - 北辞](https://northword.cn/code/bash-for-windows/)
+	- Windows Terminal 以及 VSCode 本地设置默认终端为 git bash：[Windows Terminal添加Git Bash支持 - TruthHell - 博客园](https://www.cnblogs.com/cong-wang/p/15026535.html)
+
+下载 zsh 包；复制 `etc/`、`usr/` 到 Git 安装目录中；打开 Git Bash，执行命令 `zsh`；设置 zsh 为默认 shell，在 `.bashrc` 添加：
+
+```bash
+wget https://mirror.msys2.org/msys/x86_64/zsh-5.9-2-x86_64.pkg.tar.zst
+
+tar --zstd -xvf zsh-5.9-2-x86_64.pkg.tar.zst
+```
+
+```bash
+ # Enable zsh
+ if [ -t 1 ]; then
+    exec zsh
+ fi
+```
 
 
-############ 安装 ohmyzsh ############
+---
+
+#### 配置
+
+- 安装 ohmyzsh
+
+```bash
 # gitee 源
-# via curl
-sh -c "$(curl -fsSL https://gitee.com/Devkings/oh_my_zsh_install/raw/master/install.sh)"
-# via wget
-sh -c "$(wget https://gitee.com/Devkings/oh_my_zsh_install/raw/master/install.sh -O -)"
+sh -c "$(curl -fsSL https://gitee.com/Devkings/oh_my_zsh_install/raw/master/install.sh)"  # via curl
+sh -c "$(wget https://gitee.com/Devkings/oh_my_zsh_install/raw/master/install.sh -O -)"  # via wget
 
 # github 源
-# via curl
-sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
-# via wget
-sh -c "$(wget -O- https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"  # via curl
+sh -c "$(wget -O- https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"  # via wget
+```
 
+- 插件下载：zsh-completions（自动补全）、zsh-syntax-highlighting（高亮）、zsh-autosuggestions（建议）、powerlevel10k（主题）
 
-############ 插件下载 ############
-# 自动补全、高亮、建议：zsh-completions、zsh-syntax-highlighting、zsh-autosuggestions；
-# 主题下载：powerlevel10k
+```bash
 # github 源
-git clone https://github.com/zsh-users/zsh-completions ${ZSH_CUSTOM}/plugins/zsh-completions && \
-git clone https://github.com/zsh-users/zsh-autosuggestions ${ZSH_CUSTOM}/plugins/zsh-autosuggestions && \
-git clone https://github.com/zsh-users/zsh-syntax-highlighting.git ${ZSH_CUSTOM}/plugins/zsh-syntax-highlighting && \
+git clone --depth=1 https://github.com/zsh-users/zsh-completions ${ZSH_CUSTOM}/plugins/zsh-completions && \
+git clone --depth=1 https://github.com/zsh-users/zsh-autosuggestions ${ZSH_CUSTOM}/plugins/zsh-autosuggestions && \
+git clone --depth=1 https://github.com/zsh-users/zsh-syntax-highlighting.git ${ZSH_CUSTOM}/plugins/zsh-syntax-highlighting && \
 git clone --depth=1 https://github.com/romkatv/powerlevel10k.git ${ZSH_CUSTOM}/themes/powerlevel10k
 
 # gitee 源
-git clone https://gitee.com/yuhldr/zsh-syntax-highlighting.git ${ZSH_CUSTOM}/plugins/zsh-syntax-highlighting && \
-git clone https://gitee.com/yuhldr/zsh-autosuggestions ${ZSH_CUSTOM}/plugins/zsh-autosuggestions && \
-git clone https://gitee.com/yuhldr/zsh-completions ${ZSH_CUSTOM}/plugins/zsh-completions && \
+git clone --depth=1 https://gitee.com/yuhldr/zsh-syntax-highlighting.git ${ZSH_CUSTOM}/plugins/zsh-syntax-highlighting && \
+git clone --depth=1 https://gitee.com/yuhldr/zsh-autosuggestions ${ZSH_CUSTOM}/plugins/zsh-autosuggestions && \
+git clone --depth=1 https://gitee.com/yuhldr/zsh-completions ${ZSH_CUSTOM}/plugins/zsh-completions && \
 git clone --depth=1 https://gitee.com/romkatv/powerlevel10k.git ${ZSH_CUSTOM}/themes/powerlevel10k
-
-
-############ 备份 ~/.zshrc（如果有）############
-cp ~/.zshrc ~/.zshrc.bak
-
-############ 更新 ohmyzsh ############
-omz update
-
-############ 配置 powerlevel10k ############
-p10k configure
 ```
 
->下载安装好 ohmyzsh 和 powerlevel10k 后，重新登录，会进入配置 powerlevel10k 的交互，按照指示自定义设置即可。
+- 备份 ~/.zshrc（如果有）：`cp ~/.zshrc ~/.zshrc.bak`；更新 ohmyzsh：`omz update`；配置 powerlevel10k：`p10k configure`
+
+- 下载安装好 ohmyzsh 和 powerlevel10k 后，重新登录，会进入配置 powerlevel10k 的交互，按照指示自定义设置即可。
 
 
 ---
@@ -123,31 +175,6 @@ zsh-completions
 ---
 
 #### Windows 端安装配置 zsh
-
-两种方式：WSL+zsh，git bash+zsh：[Windows高效开发环境配置（一） - 北鱼扶摇](https://ifuyao.com/blog/install-zsh-and-oh-my-zsh-in-windows-git-bash/)、[在 Windows 中使用 Bash shell - 北辞](https://northword.cn/code/bash-for-windows/)
-
-windows terminal 以及 vscode 本地设置默认终端为 git bash：[Windows Terminal添加Git Bash支持 - TruthHell - 博客园](https://www.cnblogs.com/cong-wang/p/15026535.html)
-
----
-
-- 下载 zsh 包
-
-```bash
-wget https://mirror.msys2.org/msys/x86_64/zsh-5.9-2-x86_64.pkg.tar.zst
-
-tar --zstd -xvf zsh-5.9-2-x86_64.pkg.tar.zst
-```
-
-- 复制 `etc/`、`usr/` 到 Git 安装目录中
-- 打开 Git Bash，执行命令 `zsh`
-- 设置 zsh 为默认 shell，在 `.bashrc` 添加
-
-```bash
- # Enable zsh
- if [ -t 1 ]; then
-    exec zsh
- fi
-```
 
 - 安装、配置 ohmyzsh
 - 修改 Windows Terminal 的 `settings.json` 内容
@@ -179,51 +206,10 @@ tar --zstd -xvf zsh-5.9-2-x86_64.pkg.tar.zst
 
 ---
 
-#### 源码编译
-
-服务器及超算平台需源码编译 zsh：[Building Zsh from Source and Configuring It on CentOS - jdhao's digital space](https://jdhao.github.io/2018/10/13/centos_zsh_install_use/)
-
----
-
-- 编译 ncurses
-
-```bash
-wget https://ftp.gnu.org/pub/gnu/ncurses/ncurses-6.4.tar.gz --no-check-certificate
-
-./configure --prefix=${HOME}/local CXXFLAGS="-fPIC" CFLAGS="-fPIC"
-
-make -j && make install
-```
-
----
-
-- 编译 zsh
-
-```bash
-wget https://sourceforge.net/projects/zsh/files/zsh/5.9/zsh-5.9.tar.xz/download -O zsh-5.9.tar.xz --no-check-certificate
-
-./configure --prefix="${HOME}/local" \ CPPFLAGS="-I${HOME}/local/include" \ LDFLAGS="-L${HOME}/local/lib"
-
-make -j && make install
-```
-
----
-
-- 设置 zsh 为默认 shell：有 root 权限：`chsh -s /bin/zsh`；无 root 权限：在 `~/.bashrc_profile` 添加以下内容（不建议）
-
-```bash
-export PATH=$HOME/bin:$PATH
-export SHELL=`which zsh`
-[ -f "$SHELL" ] && exec "$SHELL" -l
-```
-
-
----
-
 #### 相关问题
 
 - zsh 中的 `[nyae]` 的含义：[What does nyae mean in Zsh? - Stack Overflow](https://stackoverflow.com/questions/800182/what-does-nyae-mean-in-zsh)
-- zsh 安装后，可能会出现 `Home / End` 失灵问题，使用对应的快捷键：`Home = Ctrl + A`，`End = Ctrl + E`。
+- zsh 安装后，`Home / End` 键可能会失效，对应快捷键：`Home = Ctrl + A`，`End = Ctrl + E`。
 
 
 ---
@@ -231,10 +217,11 @@ export SHELL=`which zsh`
 ### 其他终端工具
 
 - 替代 `ls`：[lsd](https://github.com/lsd-rs/lsd)（可下载二进制文件，x86_64-unknown-linux-gnu 版本）、[exa](https://github.com/ogham/exa)
-- 替代 `grep`：[ripgrep](https://github.com/BurntSushi/ripgrep)（可执行命令为 `rg`）
+- 替代 `grep`：[ripgrep](https://github.com/BurntSushi/ripgrep)（可执行命令为 `rg`）；过滤搜索：`-g`
 - 替代 `cat`：[bat](https://github.com/sharkdp/bat)
 - 替代 `find`：[fd](https://github.com/sharkdp/fd)
 - 替代 `ps`：[procs](https://github.com/dalance/procs)
+- 替代 diff：[difftastic](https://github.com/Wilfred/difftastic)
 - 终端 markdown 渲染：[frogmouth](https://github.com/Textualize/frogmouth)、[glow](https://github.com/charmbracelet/glow)
 - git 相关：[lazygit](https://github.com/jesseduffield/lazygit)
 - 显示系统信息：[neofetch](https://github.com/dylanaraps/neofetch)
@@ -248,7 +235,3 @@ export SHELL=`which zsh`
 - 将源代码生成美观图片：[silicon](https://github.com/Aloxaf/silicon)、[carbon](https://github.com/carbon-app/carbon)
 - neovim 配置：[lazyvim](https://github.com/LazyVim/LazyVim)（siyuan 无法使用）
 - 其他小工具： cowsay、figlet、sl、fortune（幸运饼干；格言）、lolcat、boxes、cmatrix、asciiquarium
-
----
-
-ripgrep 过滤搜索：`-g` 参数
