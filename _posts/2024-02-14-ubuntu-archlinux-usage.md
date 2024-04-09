@@ -482,7 +482,7 @@ wget https://picgo-release.molunerfinn.com/2.4.0-beta.6/picgo_2.4.0-beta.6_amd64
 
 sudo snap install --dangerous picgo_2.4.0-beta.6_amd64.snap
 
-# 或直接 snap 安装
+# 或 snap 安装
 ```
 
 
@@ -546,20 +546,15 @@ rclone mount jbox: /home/yangsl/jbox --vfs-cache-mode=minimal
 - 英文字体： [Nerd Fonts](https://github.com/ryanoasis/nerd-fonts)（主要下载 Meslo 或 Hack）
 
 ```bash
-# ttf 字体
-sudo cp <font>.ttf /usr/share/fonts/truetype
-# otf 字体
-sudo cp <font>.otf /usr/share/fonts/opentype
-# 或
+sudo cp <font>.ttf /usr/share/fonts/truetype  # ttf 字体
+sudo cp <font>.otf /usr/share/fonts/opentype  # otf 字体
 sudo cp *.ttf /usr/share/fonts
 
-# 更新字体缓存 或 直接重新登录生效
+# 更新字体缓存 或 重新登录 生效
 sudo fc-cache -f -v
 
-# 查看字体
-fc-list
-# 查看中文字体
-fc-list :lang=zh
+fc-list  # 查看字体
+fc-list :lang=zh  # 查看中文字体
 ```
 
 
