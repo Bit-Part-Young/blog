@@ -645,13 +645,16 @@ echo "a b c d" | xargs -n 2 echo
 ```
 
 
-- tee：从标准输入读取数据并重定向到标准输出和文件（仍会输出到屏幕上；可用于 vasp 和 lammps 的提交命令，见 “ 拾梦的星星 “）
+- tee：从标准输入读取数据并重定向到标准输出和文件（即输出到屏幕上，也保存到文件中，可以多个文件）
 
-```python
-echo linux | tee -a file
+```bash
+command | tee file
+
+-a             # 不覆盖文件，输出附加到文件的末尾
+-i             # 忽略中断信号
 ```
 
-- nohup：全称 “no hang up”。允许在用户注销或者断开终端连接之后，仍然运行后台的程序（或直接在命令后添加 &，使程序进入后台运行）
+- nohup：全称 “no hang up”。允许在用户注销或者断开终端连接之后，仍然运行后台的程序（或直接在命令后添加 `&`，使程序进入后台运行）
 
 ```bash
 nohup command &
@@ -710,6 +713,10 @@ tmux 配置：[GitHub - gpakosz/.tmux: 🇫🇷 Oh my tmux! My self-contained, p
 >[Tmux 使用教程 - 阮一峰的网络日志](https://www.ruanyifeng.com/blog/2019/10/tmux.html)
 
 >[tmux + oh-my-tmux使用指北](https://ixjx.github.io/2020-04-14/tmux-+-oh-my-tmux%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8C%97/)
+
+tmux session 管理：
+- [GitHub - tmux-python/tmuxp: 🖥️ Session manager for tmux, build on libtmux.](https://github.com/tmux-python/tmuxp)
+- [GitHub - tmuxinator/tmuxinator: Manage complex tmux sessions easily](https://github.com/tmuxinator/tmuxinator)
 
 
 ```bash

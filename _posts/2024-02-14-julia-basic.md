@@ -218,10 +218,10 @@ shell>
 ```bash
 julia script.jl
 
-# 指定环境从命令行运行脚本
+# 指定环境
 julia --project=. script.jl
 
-# REPL下
+# REPL 下
 julia> include("script.jl")
 ```
 
