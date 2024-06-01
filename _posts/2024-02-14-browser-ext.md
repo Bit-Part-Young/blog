@@ -57,13 +57,13 @@ https://raw.githubusercontent.com/gfwlist/gfwlist/master/gfwlist.txt
 
 - 个人使用切换规则：
 
-| 域名                    | 代理方式 |
-| ----------------------- | -------- |
-| `*openai.com`           | 代理     |
-| `*bing.com`             | 代理     |
-| `claude.ai`             | 代理     |
-| `www.torrentleech.org`  | 代理     |
-| `www.em*ium.is`         | 代理     |
+| 域名                      | 代理方式 |
+| ----------------------- | ---- |
+| `*openai.com`           | 代理   |
+| `*bing.com`             | 代理   |
+| `claude.ai`             | 代理   |
+| `www.torrentleech.org`  | 代理   |
+| `www.em*ium.is`         | 代理   |
 | `pubs.acs.org`          | 直接连接 |
 | `pubs.aip.org`          | 直接连接 |
 | `www.sciencedirect.com` | 直接连接 |
@@ -99,7 +99,7 @@ https://raw.githubusercontent.com/gfwlist/gfwlist/master/gfwlist.txt
 
 ![image.png](https://cdn.jsdelivr.net/gh/Bit-Part-Young/BTY-imgs/images/202401082135895.png)
 
-- [Github Old Feed](https://greasyfork.org/zh-CN/scripts/474728)：github 主页还原至原来的 feed
+- GitHub 主页还原至原来的 feed：[Github Old Feed](https://greasyfork.org/zh-CN/scripts/474728)、[old-github-feed](https://github.com/Gerrit0/old-github-feed)
 - [沉浸式翻译](https://greasyfork.org/zh-CN/scripts/457196)
 - [KeepChatGPT](https://greasyfork.org/zh-CN/scripts/462804-keepchatgpt)：使网页版 ChatGPT 更稳定。
 - [链接助手](https://greasyfork.org/zh-CN/scripts/422773)：文本转链接；百度网盘密码自动填写
