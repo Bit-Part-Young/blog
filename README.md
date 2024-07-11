@@ -1,56 +1,113 @@
-# Chirpy Starter
+---
+title: Jekyll 框架
+top: false
+cover: 
+toc: true
+mathjax: true
+summary: Jekyll 框架
+description: Jekyll 框架
+tags:
+  - Jekyll
+categories:
+  - 博客
+date: 2023-11-25 09:00:00
+abbrlink: 251109
+password:
+---
 
-[![Gem Version](https://img.shields.io/gem/v/jekyll-theme-chirpy)][gem]&nbsp;
-[![GitHub license](https://img.shields.io/github/license/cotes2020/chirpy-starter.svg?color=blue)][mit]
+# Jekyll 框架
 
-When installing the [**Chirpy**][chirpy] theme through [RubyGems.org][gem], Jekyll can only read files in the folders
-`_data`, `_layouts`, `_includes`, `_sass` and `assets`, as well as a small part of options of the `_config.yml` file
-from the theme's gem. If you have ever installed this theme gem, you can use the command
-`bundle info --path jekyll-theme-chirpy` to locate these files.
+## 介绍
 
-The Jekyll team claims that this is to leave the ball in the user’s court, but this also results in users not being
-able to enjoy the out-of-the-box experience when using feature-rich themes.
+GitHub Pages 默认框架。
 
-To fully use all the features of **Chirpy**, you need to copy the other critical files from the theme's gem to your
-Jekyll site. The following is a list of targets:
 
-```shell
-.
-├── _config.yml
-├── _plugins
-├── _tabs
-└── index.html
+
+---
+
+## 使用
+
+### Jekyll 框架主题
+
+- [GitHub - just-the-docs/just-the-docs: A modern, high customizable, responsive Jekyll theme for documentation with built-in search.](https://github.com/just-the-docs/just-the-docs)
+- 简洁博客：[GitHub - cotes2020/jekyll-theme-chirpy: A minimal, responsive, and feature-rich Jekyll theme for technical writing.](https://github.com/cotes2020/jekyll-theme-chirpy)
+
+---
+
+#### chirpy 主题使用
+
+- 文章置顶 front-matter 参数：`top`，数值为 `true` 或 `false`
+- md 文档中的 URL 链接 title 中不能有 `|`，否则会渲染错误
+- 渲染 checklist 时，会无法渲染 bullet list
+
+
+---
+
+### 安装 Ruby
+
+#### Linux
+
+```bash
+sudo apt-get install ruby-full build-essential zlib1g-dev
 ```
 
-To save you time, and also in case you lose some files while copying, we extract those files/configurations of the
-latest version of the **Chirpy** theme and the [CD][CD] workflow to here, so that you can start writing in minutes.
-
-## Prerequisites
-
-Follow the instructions in the [Jekyll Docs](https://jekyllrb.com/docs/installation/) to complete the installation of
-the basic environment. [Git](https://git-scm.com/) also needs to be installed.
-
-## Installation
-
-Sign in to GitHub and [**use this template**][use-template] to generate a brand new repository and name it
-`USERNAME.github.io`, where `USERNAME` represents your GitHub username.
-
-Then clone it to your local machine and run:
-
-```console
-$ bundle
+将 gem(RubyGems packages) 安装目录更改为用户目录（root 用户会出问题）
+```bash
+rc_file=$HOME/.zshrc
+echo '# Install Ruby Gems to ~/.gems' >> ${rc_file}
+echo 'export GEM_HOME="$HOME/.gems"' >> ${rc_file}
+echo 'export PATH="$HOME/.gems/bin:$PATH"' >> ${rc_file}
+source ${rc_file}
 ```
 
-## Usage
 
-Please see the [theme's docs](https://github.com/cotes2020/jekyll-theme-chirpy#documentation).
+---
 
-## License
+#### macOS
 
-This work is published under [MIT][mit] License.
+macOS 默认已安装 Ruby，但并非最新版本
+```bash
+# 安装 rbenv 和 ruby-build
+brew install rbenv ruby-build
 
-[gem]: https://rubygems.org/gems/jekyll-theme-chirpy
-[chirpy]: https://github.com/cotes2020/jekyll-theme-chirpy/
-[use-template]: https://github.com/cotes2020/chirpy-starter/generate
-[CD]: https://en.wikipedia.org/wiki/Continuous_deployment
-[mit]: https://github.com/cotes2020/chirpy-starter/blob/master/LICENSE
+# ~/.zshrc 添加
+eval "$(rbenv init -)"
+
+rbenv install 3.3.0  # 安装
+rbenv global 3.3.0   # 设置全局版本
+ruby -v              # 查看版本 
+
+# 删除相关配置文件
+rm -rf ~/.rbenv ~/.gem ~/.bundle
+```
+
+---
+
+```bash
+# 安装 jekyll 和 bundler；卸载 uninstall
+gem install jekyll bundler
+
+# 安装依赖
+bundle install
+
+# 本地预览
+bundle exec jekyll server
+```
+
+---
+
+`.gemrc` 内容：
+
+- 镜像：[rubygems - 清华大学镜像](https://mirrors.tuna.tsinghua.edu.cn/help/rubygems/)
+
+```yaml
+:sources:
+  - https://mirrors.tuna.tsinghua.edu.cn/rubygems/
+```
+
+
+---
+
+### 部署
+
+部署（不需要写 GitHub Actions yml 文件）：repo - Settings - Pages - Build and deployment - Branch
