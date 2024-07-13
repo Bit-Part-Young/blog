@@ -2,7 +2,7 @@
 title: Julia 常用 packages
 top: false
 pin: false
-cover:
+cover: 
 toc: true
 mathjax: true
 math: true
@@ -13,7 +13,7 @@ tags:
 categories:
   - 编程
 date: 2023-12-28 10:00:00
-abbrlink: 
+abbrlink: 281223
 password:
 ---
 

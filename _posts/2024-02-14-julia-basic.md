@@ -2,7 +2,7 @@
 title: Julia 基础
 top: false
 pin: false
-cover:
+cover: 
 toc: true
 mathjax: true
 math: true
@@ -13,7 +13,7 @@ tags:
 categories:
   - 编程
 date: 2023-07-22 15:56:30
-abbrlink: 
+abbrlink: 220756
 password:
 ---
 
