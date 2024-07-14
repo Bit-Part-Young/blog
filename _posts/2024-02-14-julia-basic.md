@@ -129,22 +129,14 @@ using ModuleName: x, y
 
 ### 参考资料
 
+- 教程：[Julia语言入门](https://www.math.pku.edu.cn/teachers/lidf/docs/Julia/html/_book/index.html)
+- Julia 与其他语言的差异：[与其他语言的显著差异 · Julia中文文档](https://cn.julialang.org/JuliaZH.jl/latest/manual/noteworthy-differences/#Noteworthy-differences-from-Python)
+- Julia 速查表：[Julia 备忘清单 & julia cheatsheet & Quick Reference](https://wangchujiang.com/reference/docs/julia.html)
+- Julia 微积分笔记：[Calculus with Julia](https://jverzani.github.io/CalculusWithJuliaNotes.jl/)
 >[GitHub - KristofferC/OhMyREPL.jl: Syntax highlighting and other enhancements for the Julia REPL](https://github.com/KristofferC/OhMyREPL.jl)
 
 Julia 科研绘图
 >[GitHub - liuyxpp/MakiePublication.jl: A Julia package for producing publication quality figures based on Makie.jl.](https://github.com/liuyxpp/MakiePublication.jl)
-
-
-julia cheatsheet
->[Julia 备忘清单 & julia cheatsheet & Quick Reference](https://wangchujiang.com/reference/docs/julia.html)
-
-
-julia 与其他语言的差异
->[与其他语言的显著差异 · Julia中文文档](https://cn.julialang.org/JuliaZH.jl/latest/manual/noteworthy-differences/#Noteworthy-differences-from-Python)
-
-
-教程
->[Julia语言入门](https://www.math.pku.edu.cn/teachers/lidf/docs/Julia/html/_book/index.html)
 
 
 >[GitHub - Leticia-maria/Introduction.jl](https://github.com/Leticia-maria/Introduction.jl)
@@ -156,13 +148,15 @@ julia 与其他语言的差异
 ## 安装
 
 - 从 [Index of /julia-releases/bin/ - 清华大学镜像站](https://mirror.tuna.tsinghua.edu.cn/julia-releases/bin/)、[Download Julia](https://julialang.org/downloads/) 下载对应操作系统对应版本的 Julia 二进制版本，解压，设置软链接
+- macOS：`brew install Julia`
 
 
 ---
 
 ### Julia 包镜像
 
-交大 Julia 包镜像（官方包注册表 [General](https://github.com/JuliaRegistries/General) 镜像）：[Julia 包镜像](https://mirror.sjtu.edu.cn/docs/julia)
+- 官方包注册表 [General](https://github.com/JuliaRegistries/General) 镜像
+- 交大 Julia 包镜像：[Julia 包镜像](https://mirror.sjtu.edu.cn/docs/julia)
 
 设置环境变量，若成功切换镜像，则能通过 `versioninfo()` 查询到相关信息
 
