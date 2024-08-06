@@ -16,7 +16,7 @@ timezone:
 
 title: Note Blog # the main title
 
-tagline: Seek Another Land # it will display as the sub-title
+tagline: Nobody # it will display as the sub-title
 
 description: >- # used by seo meta and the atom feed
   This is the site of Nobody's Blog
