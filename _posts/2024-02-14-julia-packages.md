@@ -63,6 +63,12 @@ CLI 生成
 >[GitHub - comonicon/Comonicon.jl: Your best CLI generator in JuliaLang](https://github.com/comonicon/Comonicon.jl)
 
 
+Julia REPL 语法高亮
+>[GitHub - KristofferC/OhMyREPL.jl: Syntax highlighting and other enhancements for the Julia REPL](https://github.com/KristofferC/OhMyREPL.jl)
+
+科研绘图
+>[GitHub - liuyxpp/MakiePublication.jl: A Julia package for producing publication quality figures based on Makie.jl.](https://github.com/liuyxpp/MakiePublication.jl)
+
 
 cheatsheet
 >[The Fast Track to Julia](https://cheatsheet.juliadocs.org/)

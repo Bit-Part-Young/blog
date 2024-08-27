@@ -133,13 +133,8 @@ using ModuleName: x, y
 - Julia 与其他语言的差异：[与其他语言的显著差异 · Julia中文文档](https://cn.julialang.org/JuliaZH.jl/latest/manual/noteworthy-differences/#Noteworthy-differences-from-Python)
 - Julia 速查表：[Julia 备忘清单 & julia cheatsheet & Quick Reference](https://wangchujiang.com/reference/docs/julia.html)
 - Julia 微积分笔记：[Calculus with Julia](https://jverzani.github.io/CalculusWithJuliaNotes.jl/)
->[GitHub - KristofferC/OhMyREPL.jl: Syntax highlighting and other enhancements for the Julia REPL](https://github.com/KristofferC/OhMyREPL.jl)
-
-Julia 科研绘图
->[GitHub - liuyxpp/MakiePublication.jl: A Julia package for producing publication quality figures based on Makie.jl.](https://github.com/liuyxpp/MakiePublication.jl)
-
-
->[GitHub - Leticia-maria/Introduction.jl](https://github.com/Leticia-maria/Introduction.jl)
+- [GitHub - RoyiAvital/Julia100Exercises: A set of introductory exercises for Julia. Based on \[100 NumPy Exercises\](https://github.com/rougier/numpy-100).](https://github.com/RoyiAvital/Julia100Exercises)
+- [GitHub - Leticia-maria/Introduction.jl](https://github.com/Leticia-maria/Introduction.jl)
 
 
 
@@ -171,11 +166,11 @@ export JULIA_PKG_SERVER=https://mirrors.sjtug.sjtu.edu.cn/julia
 
 ### REPL
 
-- REPL：交互式会话
+- REPL：交互式会话（read-eval-print loop）
 - 按 `Tab` 键可以自动补全
 - Julia 的 REPL 有四种 mode
-- 退出 juila mode：`Ctrl + D` 键或输入 `exit()`
-- 退出 help、shell、search 到 julia mode：`BACKSPACE` 或 `Crtl+C` 键
+- 退出 Juila mode：`Ctrl + D` 键或输入 `exit()`
+- 退出 help、shell、search 到 Julia mode：`Backspace` 或 `Crtl + C` 键
 
 
 **Julia** - Prompt: `julia>`
