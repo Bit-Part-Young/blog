@@ -136,6 +136,9 @@ using ModuleName: x, y
 - [GitHub - RoyiAvital/Julia100Exercises: A set of introductory exercises for Julia. Based on \[100 NumPy Exercises\](https://github.com/rougier/numpy-100).](https://github.com/RoyiAvital/Julia100Exercises)
 - [GitHub - Leticia-maria/Introduction.jl](https://github.com/Leticia-maria/Introduction.jl)
 
+- [Julia Tips - My digital garden](https://sosiristseng.github.io/julia/)
+- [Modern Julia Workflows](https://modernjuliaworkflows.github.io/)
+
 
 
 ---
