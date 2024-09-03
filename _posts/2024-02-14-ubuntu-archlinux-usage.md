@@ -41,6 +41,9 @@ password:
 
 ### 基础设置
 
+参考：
+
+- [ubuntu20.04全新配置 - 我是谁](https://yuhldr.github.io/posts/30877.html)
 - Ubuntu 配置工具（感觉一般）：[Omakub — An Omakase Developer Setup for Ubuntu 24.04 by DHH](https://omakub.org/)
 
 ---
@@ -645,6 +648,8 @@ timedatectl set-local-rtc 1
 
 - 连接校园网：[Linux设备连接校园SJTU无线网络说明-上海交通大学网络信息中心](https://net.sjtu.edu.cn/info/1215/2712.htm)
 
+- [ ] Ubuntu23.04 设置交大 VPN 无作用
+
 - [ ] 触控板，如何右键？
 
 
@@ -653,11 +658,12 @@ timedatectl set-local-rtc 1
 
 ## Arch Linux 使用
 
-- 参考资料：
-	- [Arch Linux 安装使用教程 - ArchTutorial - Arch Linux Studio](https://archlinuxstudio.github.io/ArchLinuxTutorial/#/)
-	- [archlinux 简明指南](https://arch.icekylin.online/)
-	- [GitHub - ayaka-icu/mycfg: 我的archlinux配置文件](https://github.com/ayaka-icu/mycfg)
+参考资料：
 
+- [Arch Linux 安装使用教程 - ArchTutorial - Arch Linux Studio](https://archlinuxstudio.github.io/ArchLinuxTutorial/#/)
+- [archlinux安装回顾 - 我是谁](https://yuhldr.github.io/posts/3513d90f.html)
+- [archlinux 简明指南](https://arch.icekylin.online/)
+- [GitHub - ayaka-icu/mycfg: 我的archlinux配置文件](https://github.com/ayaka-icu/mycfg)
 
 ---
 
