@@ -29,8 +29,6 @@ password:
 
 `ByRow(f)`：以 f 函数进行变换
 
-`println` 会自动添加换行符，`print` 不会
-
 ```julia
 # 创建未初始化的 Matrix
 Matrix{T}(undef, m, n)
@@ -40,89 +38,9 @@ readlines()
 ```
 
 
-格式化：JuliaFormatter
-
-
 ```julia
 typeof()
 ```
-
-
-```julia
-function foo(x, y)
-x = Int(x); y = Int(y)
-...
-end
-foo(x, y)
-
-
-# 添加类型注释
-function foo(x::Int, y::Int)::Int
-...
-end
-foo(Int(x), Int(y))
-```
-
-
-宏：在程序中自动生成代码（表达式）
-```julia
-# assert (单元测试) 
-@assert 
-
-# 查看对特定参数使用的方法/查找函数所在的模块 
-@which 
-
-# 运行时间与内存分配统计 
-@time 
-
-# 返回执行用时 
-@elapsed 
-
-# 查看内存分配 
-@allocated 
-
-# 异步任务
-@async 
-
-# 显示表达式和表达式的值
-@show 
-```
-
-宏定义
-```julia
-macro sayhello()
-    return :( println("Hello, World!") )
-end
-
-@sayhello
-
-```
-
-
-
-
-
-
-
-并行计算
-```julia
-using Distributed
-addprocs(4)  # 添加4个进程
-
-@distributed for i in 1:100000
-    # 一些并行计算
-end
-
-```
-
-`using` 和 `import` 的区别
-
-```julia
-using ModuleName
-
-using ModuleName: x, y
-```
-
 
 
 ---
@@ -145,27 +63,63 @@ using ModuleName: x, y
 
 ## 安装
 
-- 从 [Index of /julia-releases/bin/ - 清华大学镜像站](https://mirror.tuna.tsinghua.edu.cn/julia-releases/bin/)、[Download Julia](https://julialang.org/downloads/) 下载对应操作系统对应版本的 Julia 二进制版本，解压，设置软链接
-- macOS：`brew install Julia`
-
-
----
-
-### Julia 包镜像
-
-- 官方包注册表 [General](https://github.com/JuliaRegistries/General) 镜像
-- 交大 Julia 包镜像：[Julia 包镜像](https://mirror.sjtu.edu.cn/docs/julia)
-
-设置环境变量，若成功切换镜像，则能通过 `versioninfo()` 查询到相关信息
+- 二进制版本下载：
+	- [julia-releases - 清华大学镜像站](https://mirror.tuna.tsinghua.edu.cn/julia-releases/bin/)
+	- [Download Julia](https://julialang.org/downloads/)
 
 ```bash
-export JULIA_PKG_SERVER=https://mirrors.sjtug.sjtu.edu.cn/julia
+brew install Julia  # macOS
 ```
+
+- 官方包注册表：[GitHub - JuliaRegistries/General: The official registry of general Julia packages](https://github.com/JuliaRegistries/General)
+
+- Julia 包镜像：[交大镜像](https://mirror.sjtu.edu.cn/docs/julia)
+
+```bash
+# 设置环境变量
+export JULIA_PKG_SERVER=https://mirrors.sjtug.sjtu.edu.cn/julia
+
+# 若成功切换镜像，可查询到相关信息 
+versioninfo()
+```
+
 
 
 ---
 
 ## 使用
+
+### 工具
+
+- 代码格式化：JuliaFormatter
+
+- Julia VSCode 插件：需设置 Julia 二进制文件路径，才能使用查看 API、在 REPL 中执行代码等功能
+	- 激活 Julia 环境：输入 “Julia: Activate This Environment”
+	- 更换 Julia 环境：输入 “Julia: Change Current Environment”
+	- 在 VSCode 中的 Jupyter Notebook 中运行 Julia 代码（只能是默认的 Julia 环境）
+	- [ ] 如何在 jupyter notebook 中的使用其他的 julia 环境
+
+```json
+{
+    "julia.executablePath": "~/bin/julia",
+}
+```
+
+- IJulia：Julia 的 Jupyter Notebook
+
+```julia
+using IJulia
+
+notebook()
+```
+
+```bash
+# 连接 Jupyter 需输入 token，查看 token
+~/.julia/conda/3/x86_64/bin/jupyter server list
+```
+
+
+---
 
 ### REPL
 
@@ -173,80 +127,42 @@ export JULIA_PKG_SERVER=https://mirrors.sjtug.sjtu.edu.cn/julia
 - 按 `Tab` 键可以自动补全
 - Julia 的 REPL 有四种 mode
 - 退出 Juila mode：`Ctrl + D` 键或输入 `exit()`
-- 退出 help、shell、search 到 Julia mode：`Backspace` 或 `Crtl + C` 键
+- 退出 Help、Shell、Search 到 Julia mode：`Backspace` 或 `Crtl + C` 键
 
-
-**Julia** - Prompt: `julia>`
 ```bash
-julia>
-```
-
----
-
-**Help** - Prompt: `help>`；通过按 `?` 键进入
-```bash
-help?>
-```
-
----
-
-**Shell**（命令行模式） - Prompt: `shell>`；通过按 `;` 键进入
-```bash
-shell>
-```
-
----
-
-**Search** - Prompt: `(reverse-i-search)`；通过按 `Ctrl + R` 键进入
-```bash
-(reverse-i-search)`':
+# 四种 mode 的 prompt
+julia>                  # Julia
+help?>                  # Help；按 ? 键进入；可查看函数等文档帮助
+shell>                  # Shell；按 ; 键进入
+(reverse-i-search)`':   # Search；按 Ctrl + R 键进入
 ```
 
 
 ---
 
-### 脚本运行
+### 运行
 
 ```bash
-julia script.jl
-
-# 指定环境
-julia --project=. script.jl
-
-# REPL 下
-julia> include("script.jl")
+julia script.jl              # 基本
+julia --project=. script.jl  # 指定环境
+julia> include("script.jl")  # REPL 下
 ```
 
-
-查看函数（func）相关帮助
-```julia
-?func
-```
-
-
----
-
-### 环境变量
-
-- `JULIA_CPU_THREADS` - 逻辑 CPU 核心数
-- `JULIA_NUM_THREADS` - 设置 Julia 可用线程的最大数
 
 ---
 
 ### 使用环境
 
->[4. 使用"环境" · Pkg.jl](https://cn.julialang.org/Pkg.jl/dev/environments/)
+- 参考：[4. 使用"环境" · Pkg.jl](https://cn.julialang.org/Pkg.jl/dev/environments/)
 
-进入 pkg，执行 `activate .`，激活该目录以使其成为 “ 活动项目 “。之后添加 package 会生成 `Project.toml` 项目文件及 `Manifest.toml` 清单文件（可以在 `.gitignore` 文件中忽略）
+- 进入 pkg，执行 `activate .`，激活该目录使其成为 “活动项目”；添加 package（会生成 `Project.toml` 项目文件及 `Manifest.toml` 清单文件）
 
----
-
-#### 使用他人的项目
+- 使用他人的项目
+	- 注：若项目包含 manifest，则以该 manifest 给出的相同状态安装包；否则，将解析与项目兼容的最新版本的依赖项
 
 ```bash
-$ git clone https://github.com/JuliaLang/Example.jl.git
-Cloning into 'Example.jl'...
-...
+# 克隆
+git clone https://github.com/JuliaLang/Example.jl.git
 
 # 激活环境
 (@v1.8) pkg> activate Example.jl
@@ -258,43 +174,35 @@ Activating project at `~/Example.jl`
   No Changes to `~/Example.jl/Manifest.toml`
 ```
 
-如果项目包含 manifest，这将以该 manifest 给出的相同状态安装包。否则，它将解析与项目兼容的最新版本的依赖项。
-
 
 ---
 
 ### 包管理
 
->[Julia Packages](https://juliapackages.com/)
+- 参考：
+	- [Julia Packages](https://juliapackages.com/)
+	- [2. 入门 · Pkg.jl](https://cn.julialang.org/Pkg.jl/dev/getting-started/)
 
->[2. 入门 · Pkg.jl](https://cn.julialang.org/Pkg.jl/dev/getting-started/)
-
-`]` 进入 pkg（**交互式包管理模式**）； `BACKSPACE` 或 `Crtl+C` 键退出
-
+- 键入 `]` 进入 pkg（交互式包管理模式； `BACKSPACE` 或 `Crtl + C` 键退出）
 
 ```bash
 # 安装 package
-# 方式 1
+# 方式 1：不进入 pkg
 julia> using Pkg
 # import Pkg
 julia> Pkg.add("Example")
 # Pkg.add(["AtomsIO", "AtomsIOPython", "ASEconvert"])
 
-# 方式 2
+# 方式 2：进入 pkg
 (@v1.9) pkg> add Example
-
 # 安装多个 package
 (@v1.9) pkg> add JSON StaticArrays
-
 # 删除
 (@v1.9) pkg> rm JSON StaticArrays
-
 # 更新
 (@v1.9) pkg> up
-
 # 查看已安装的包
 (@v1.9) pkg> st
-
 # 包括递归依赖包
 (@v1.9) pkg> st -m
 ```
@@ -308,7 +216,7 @@ julia> Pkg.add("Example")
 (@v1.9) pkg> generate HelloWorld
 ```
 
-生成的目录结构
+目录结构
 ```bash
 . 
 ├── Project.toml 
@@ -321,7 +229,7 @@ julia> Pkg.add("Example")
 
 #### 注册包
 
-注册包，类似 python 的 package 打包发布到 PyPI
+注册包，类似 Python 的 package 打包发布到 PyPI
 
 
 ---
@@ -330,74 +238,27 @@ julia> Pkg.add("Example")
 
 >[7. 注册表 · Pkg.jl](https://cn.julialang.org/Pkg.jl/dev/registries/)
 
-默认自动安装 [`General`](https://github.com/JuliaRegistries/General) 注册表
+- 默认自动安装 [General](https://github.com/JuliaRegistries/General) 注册表
 
-添加注册表
 ```bash
-(@v1.9) pkg> registry add General
+# 进入 pkg
+# 添加注册表
+registry add General
+registry add https://github.com/JuliaRegistries/General 
+registry add https://github.com/ACEsuit/ACEregistry
 
-(@v1.9) pkg> registry add https://github.com/JuliaRegistries/General 
-(@v1.9) pkg> registry add https://github.com/ACEsuit/ACEregistry
-```
+registry st          # 查看已安装的注册表
+registry rm General  # 移除注册表
+registry up          # 更新注册表
 
-查看已安装的注册表
-```bash
-(@v1.9) pkg> registry st
-```
-
-移除
-```bash
-(@v1.9) pkg> registry rm General
-```
-
-更新
-```bash
-(@v1.9) pkg> registry up
 ```
 
 
 ---
 
-### VSCode 插件
+## 语法
 
-Julia 插件：首先需设置 Julia 二进制文件路径，才能使用查看文档、在 REPL 中执行代码等功能
-
-
-```json
-{
-    "julia.executablePath": "~/bin/julia",
-}
-```
-
-**激活、更换其他 Julia 环境**：在命令面板中分别输入 “Julia: Activate This Environment” 和 “Julia: Change Current Environment”
-
----
-
-在 VSCode 中的 jupyter notebook 中运行 julia 代码（只能是默认的 julia 环境）
-
-- [ ] 如何在 jupyter notebook 中的使用其他的 julia 环境
-
-
-IJulia：Julia 的 jupyter
-
-```julia
-using IJulia
-notebook()
-```
-
-
-连接 jupyter 需输入 token，查看 token
-```bash
-~/.julia/conda/3/x86_64/bin/jupyter server list
-```
-
-
-
----
-
-### 语法
-
-#### 注释
+### 注释
 
 ```julia
 # 单行注释
@@ -410,8 +271,13 @@ end
 ```
 
 
+---
 
-输出
+### 输出
+
+`println` 会自动添加换行符，`print` 不会
+
+
 ```julia
 println()
 ```
@@ -419,27 +285,33 @@ println()
 
 ---
 
-#### 变量
+### 变量
 
 Unicode 字符可以作为变量名（不建议）
 ```julia
 ❄ = -12
 ```
 
+```bash
+# 环境变量
+JULIA_CPU_THREADS   # 逻辑 CPU 核心数
+JULIA_NUM_THREADS   # 设置 Julia 可用线程的最大数
+```
+
 
 复合表达式
 
-- `begin … end`
-- `(…, …, …)`
-- `…;…`
+- `begin ... end`
+- `(..., ..., ...)`
+- `...;...`
 
 
 
 ---
 
-#### 数据类型
+### 数据类型
 
-##### 字符串
+#### 字符串
 
 字符串属于不可修改类型 (immutable)， 即不能直接修改字符串的内容， 但可以给保存了字符串的变量赋值为一个新的字符串。
 
@@ -474,7 +346,7 @@ split()
 
 ---
 
-##### Symbol
+#### Symbol
 
 符号是一种特殊的数据类型，用于表示固定且不可变的标识符。它们在代码中以冒号 `:` 开头
 
@@ -486,7 +358,7 @@ elements = [:Si,]
 
 ---
 
-#### 函数
+### 函数
 
 ```julia
 f(x) = x^2 + 3*x + 1
@@ -498,9 +370,21 @@ f(1.1)
 
 
 ```julia
-function funcname(x, y, z)
+function func(x, y, z)
 	...
 end
+
+function foo(x, y)
+x = Int(x); y = Int(y)
+...
+end
+foo(x, y)
+
+# 添加类型注释
+function foo(x::Int, y::Int)::Int
+...
+end
+foo(Int(x), Int(y))
 ```
 
 
@@ -529,7 +413,7 @@ mysd([1, 2, 3, 4, 5])
 
 `;` 前是位置参数，后是关键字参数
 
-可变参数：参数名添加 `…`
+可变参数：参数名添加 `...`
 
 ```julia
 # 位置参数的示例
@@ -640,11 +524,11 @@ end
 
 ---
 
-#### 数据结构
+### 数据结构
 
 missing 对象表示缺失值， 缺失值不区分具体类型， 属于 Missing 数据类型
 
-##### 数组
+#### 数组
 
 >索引起始为 1，与 Fortran 相同，与 Python、C++ 不同；end 表示最后一个元素的位置
 
@@ -718,7 +602,7 @@ xcube = [i^3 for i=1:3]
 
 ---
 
-##### 元组
+#### 元组
 
 同 python
 
@@ -733,7 +617,7 @@ data_keys.energy_key
 
 ---
 
-##### 字典
+#### 字典
 
 - Python 中的 `:` 变成 `=>`；元素访问相同
 - `keys()` - 遍历字典键；`values()` - 遍历字典值
@@ -765,7 +649,7 @@ Dict(x => x * x for x in [2, 3, 5, 7])
 
 ---
 
-##### 集合
+#### 集合
 
 同 python
 
@@ -773,7 +657,7 @@ Dict(x => x * x for x in [2, 3, 5, 7])
 
 ---
 
-#### 模块
+### 模块
 
 `using ModuleName` 使得模块中的所有导出（exported）函数直接可用，不允许重定义或扩展原有函数
 
@@ -785,6 +669,52 @@ using JuLIP
 read_extxyz()
 ```
 
+`using` 和 `import` 的区别
+
+```julia
+using ModuleName
+
+using ModuleName: x, y
+```
+
+
+---
+
+### 宏
+
+宏：在程序中自动生成代码（表达式）
+```julia
+# assert (单元测试) 
+@assert 
+
+# 查看对特定参数使用的方法/查找函数所在的模块 
+@which 
+
+# 运行时间与内存分配统计 
+@time 
+
+# 返回执行用时 
+@elapsed 
+
+# 查看内存分配 
+@allocated 
+
+# 异步任务
+@async 
+
+# 显示表达式和表达式的值
+@show 
+```
+
+宏定义
+```julia
+macro sayhello()
+    return :( println("Hello, World!") )
+end
+
+@sayhello
+
+```
 
 
 ---
@@ -805,4 +735,15 @@ Statistics  # mean, std, cor, median, quantile
 LinearAlgebra  # I, eigvals, eigvecs, det, cholesky
 
 Distributed  # @distributed, pmap, addprocs
+```
+
+并行计算
+```julia
+using Distributed
+addprocs(4)  # 添加4个进程
+
+@distributed for i in 1:100000
+    # 一些并行计算
+end
+
 ```
