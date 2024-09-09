@@ -2,13 +2,22 @@
 
 import os
 
-post_list = os.listdir(os.getcwd())
-# 筛选不是以数字开头的文件
-post_list = [post for post in post_list if not post[0].isdigit() and post != "post_rename.py"]
 
-if post_list:
-    for post in post_list:
-        post_new = "2024-02-14-" + post
-        os.rename(post, post_new)
-else:
-    print("No post file to rename.")
+def rename_md_files(post_dir: str):
+    # 遍历目录
+    for dirpath, _, filenames in os.walk(post_dir):
+        for file in filenames:
+            if file.endswith(".md") and not file[0].isdigit():
+                old_path = os.path.join(dirpath, file)
+                new_fn = "2024-02-14-" + file
+                new_path = os.path.join(dirpath, new_fn)
+
+                os.rename(old_path, new_path)
+            else:
+                break
+
+
+post_dir = os.getcwd()
+rename_md_files(post_dir=post_dir)
+
+print(f"Post mds renamed done!")
