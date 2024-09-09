@@ -4,7 +4,7 @@ import os
 
 
 def rename_md_files(post_dir: str):
-    # 遍历目录
+    flag = 0
     for dirpath, _, filenames in os.walk(post_dir):
         for file in filenames:
             if file.endswith(".md") and not file[0].isdigit():
@@ -13,11 +13,16 @@ def rename_md_files(post_dir: str):
                 new_path = os.path.join(dirpath, new_fn)
 
                 os.rename(old_path, new_path)
-            else:
-                break
+
+                flag += 1
+
+    if flag:
+        print(f"Total {flag} post mds renamed!")
+    else:
+        print(f"No post mds need renamed!")
 
 
 post_dir = os.getcwd()
 rename_md_files(post_dir=post_dir)
 
-print(f"Post mds renamed done!")
+print(f"\nWork done!")
