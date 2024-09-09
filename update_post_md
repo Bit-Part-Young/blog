@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# 从 Obsidian md 文档中更新 hexo-demo 的 notes md 文档
+# 从 Obsidian md 文档中更新 jekyll-demo 的 notes md 文档
 
 repo_path="$HOME/scripts/sites/jekyll-demo"
 post_md_path="${repo_path}/_posts"
@@ -12,17 +12,21 @@ elif [[ $HOSTNAME =~ "LAPTOP" ]]; then
     obsd_md_path="/mnt/d/obsidian-md"
 fi
 
-obsd_md_files=$(find ${obsd_md_path} -type f -name "*.md")
+post_md_files=$(find "${post_md_path}" -type f -name "*.md")
+obsd_md_files=$(find "${obsd_md_path}" -type f -name "*.md")
 
-for post_md in $(ls $post_md_path); do
-    if [[ $post_md =~ ".md" ]]; then
-        # 去掉文件名中的日期
-        post_md_nodate=$(echo $post_md | sed -E "s/^[0-9]{4}-[0-9]{2}-[0-9]{2}-//")
-        # echo "post_md: ${post_md}"
+
+for post_md in $post_md_files; do
+    post_md_name=$(basename "${post_md}")
+    # 去掉文件名中的日期
+    post_md_nodate=$(echo "${post_md_name}" | sed -E "s/^[0-9]{4}-[0-9]{2}-[0-9]{2}-//")
+
+    if ! [[ $post_md_nodate =~ ^(index\.md|intro\.md|README\.md)$ ]]; then
         for obsd_md in $obsd_md_files; do
-            if [[ $post_md_nodate == $(basename $obsd_md) ]]; then
-                # echo "cp $(basename $obsd_md) to ${post_md}"
-                cp ${obsd_md} ${post_md_path}/${post_md}
+            obsd_md_name=$(basename "${obsd_md}")
+
+            if [[ "${post_md_nodate}" == "${obsd_md_name}" ]]; then
+                cp "${obsd_md}" "${post_md}"
             fi
         done
     fi
@@ -30,20 +34,18 @@ done
 
 
 git_update(){
-    BRANCH=$(git branch --show-current)
     git status --short --branch
     echo
-    git add ${post_md_path}
+    git add "${post_md_path}"
     git commit -m "update post mds"
     echo
-    # git push origin ${BRANCH}
 }
 
 
 update_num(){
-    cd ${repo_path}
+    cd "${repo_path}" || exit
 
-    update_md_num=$(git status --short --branch | grep -E "\.md$" | wc -l)
+    update_md_num=$(git status --short --branch | grep -c "\.md$")
 
     if [[ $update_md_num -eq 0 ]]; then
         echo "No post md files are updated."
@@ -52,7 +54,7 @@ update_num(){
         git_update
     fi
 
-    cd - > /dev/null 2>&1 
+    cd - > /dev/null 2>&1 || exit
 }
 
 
