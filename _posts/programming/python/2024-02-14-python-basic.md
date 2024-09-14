@@ -99,7 +99,7 @@ from va_elastic_prop_plot import elastic_prop_plot
 
 ### 参考资料
 
-- [GitHub - lijin-THU/notes-python: 中文 Python 笔记](https://github.com/lijin-THU/notes-python)
+- [GitHub - lijin-THU/notes-python: 中文 Python 笔记](https://github.com/lijin-THU/notes-python)（Python 2 版本）
 
 - Python 速查表
 	- [Python 3 备忘清单 & python cheatsheet & Quick Reference](https://wangchujiang.com/reference/docs/python.html)
@@ -404,12 +404,13 @@ lst2 = [... for ... in ... if ...]
 ```
 
 
-
 ---
 
 #### 元组
 
 可以看成元素不可变的列表，内部也可以包含不同类型的元素
+
+注：元组的生成速度比列表快很多，遍历速度快一点，索引速度差不多
 
 ```python
 t = (10, 1, 3, 5, 9)
@@ -422,7 +423,6 @@ t = (10)      # 单个值，类型为 int
 
 tuple(lst)   # 将列表转换为元组
 ```
-
 
 
 ---
@@ -541,16 +541,6 @@ for i in range(1, 10, 2):
 
 lst = list(range(10))      # 生成列表
 ```
-
----
-
-#### 遍历字典
-
-```python
-
-
-```
-
 
 ---
 

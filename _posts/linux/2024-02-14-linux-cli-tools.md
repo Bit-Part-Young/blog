@@ -325,14 +325,15 @@ yj -yy < deploy.yml      # 会删除 YAML 文件中多余的空行
 - 替代 `man`：[tldr](https://github.com/tldr-pages/tldr)（有时会失效）、[eg](https://github.com/srsudar/eg)、[navi](https://github.com/denisidoro/navi)（默认的 cheatsheet 很少，效果一般）
 - `CTRL + R` 历史命令升级版：[mcfly](https://github.com/cantino/mcfly)
 - 替代 `ls`：[lsd](https://github.com/lsd-rs/lsd)（可下载 x86_64-unknown-linux-gnu 二进制版本）、[exa](https://github.com/ogham/exa)、[eza](https://github.com/eza-community/eza)（可以与.gitignore 结合）
-- 替代 `grep`：[ripgrep](https://github.com/BurntSushi/ripgrep)（命令 `rg`）
+- 替代 `grep`：[ripgrep](https://github.com/BurntSushi/ripgrep)（命令 `rg`）、[peco](https://github.com/peco/peco)（交互式）
 - 替代 `sed`：[sd](https://github.com/chmln/sd)
 - 替代 `cat`：[bat](https://github.com/sharkdp/bat)（可与 git 结合使用）
 - 替代 `find`：[fd](https://github.com/sharkdp/fd)
 - 替代 `ps`：[procs](https://github.com/dalance/procs)
 - 替代 `diff`：[difftastic](https://github.com/Wilfred/difftastic)（命令 `difft`）
 - 替代 `top`：[btop](https://github.com/aristocratos/btop)、[htop](https://github.com/htop-dev/htop)
-- 检测 GPU（Nvidia 和 AMD 等）：[nvtop](https://github.com/Syllo/nvtop#distribution-specific-installation-process)
+- 查看系统资源：[glances](https://github.com/nicolargo/glances)
+- 检测 GPU（Nvidia 和 AMD 等）：[nvtop](https://github.com/Syllo/nvtop#distribution-specific-installation-process)、[nvitop](https://github.com/XuehaiPan/nvitop)
 - 显示系统信息：[neofetch](https://github.com/dylanaraps/neofetch)、[neofetch-themes](https://github.com/Chick2D/neofetch-themes)、[fastfetch](https://github.com/fastfetch-cli/fastfetch)（比 neofetch 更快）、[hyfetch](https://github.com/hykilpikonna/hyfetch)
 - 磁盘分析：[ncdu](https://dev.yorhel.nl/ncdu)（有时较耗时）
 - 查看 coreutils 工具的进度条：[progress](https://github.com/Xfennec/progress)
@@ -373,6 +374,7 @@ Markdown 相关
 - 终端显示图片（效果一般）：[GitHub - SilinMeng0510/imgcatr: cat for images, by RUST 🦀️](https://github.com/SilinMeng0510/imgcatr)
 - 将源代码生成美观图片：[silicon](https://github.com/Aloxaf/silicon)、[carbon](https://github.com/carbon-app/carbon)
 - 将输入的图片，使用几何形状重新绘制：[GitHub - fogleman/primitive: Reproducing images with geometric primitives.](https://github.com/fogleman/primitive)
+
 
 ---
 
@@ -427,6 +429,11 @@ zstyle ':fzf-tab:*' switch-group '<' '>'
 ```bash
 # turm 安装
 cargo install turm
+
+# peco 安装与使用
+brew install peco  # 安装
+
+cat file | peco    # 基本使用
 
 
 ncdu -o ncdu.txt  # 输出信息到文件中
