@@ -312,3 +312,12 @@ html[lang="zh-CN"] #archives .date.month {
   -webkit-padding-start: 1.75rem;
   padding-inline-start: 1.75rem;
 }
+
+/* square checkboxes, like Obsidian (theme uses circle icons) */
+.content ul.task-list i.far.fa-circle {
+  --fa: "\f0c8"; /* fa-square (regular) */
+}
+
+.content ul.task-list i.fas.fa-check-circle {
+  --fa: "\f14a"; /* fa-square-check (solid) */
+}
