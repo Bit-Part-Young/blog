@@ -375,3 +375,20 @@ html[lang="zh-CN"] #archives .date.month {
 .content ul.task-list i.fas.fa-check-circle {
   --fa: "\f14a"; /* fa-square-check (solid) */
 }
+
+/* ---------- colors: two contrast fixes, theme palette otherwise unchanged ---------- */
+/* site title was grey (3.4:1 in dark mode); use the heading color */
+#sidebar .site-title {
+  color: var(--heading-color);
+}
+
+/* dark mode body text a little brighter for long reading (#afb0b1 → #bfc0c2, 9.4:1) */
+:root[data-bs-theme="dark"] {
+  --text-color: #bfc0c2;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-bs-theme]) {
+    --text-color: #bfc0c2;
+  }
+}
