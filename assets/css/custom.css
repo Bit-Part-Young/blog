@@ -16,62 +16,129 @@ h1, h2, h3, h4, h5,
   font-family: Lato, var(--cjk-fonts), sans-serif;
 }
 
-/* ---------- home: compact cards, title + meta only ---------- */
+/* ---------- home: an index of notes, one row each ---------- */
+/* a reference site is scanned, not browsed: rows instead of cards, so a screen holds most notes
+   title ........................ date
+   category › subcategory                                                                      */
 #post-list .card .card-body .card-text,
 article .post-desc {
   display: none !important;
 }
 
-#post-list .card-wrapper:not(:last-child) {
-  margin-bottom: 1rem;
+#post-list .card-wrapper.card {
+  margin: 0 !important;
+  border: 0;
+  border-bottom: 1px solid var(--x-divider);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+#post-list .card-wrapper:first-child {
+  border-top: 1px solid var(--x-divider);
+}
+
+/* the theme draws the card on the inner link (.post-preview), with a hover overlay */
+#post-list .card .post-preview {
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+#post-list .card .post-preview::before {
+  display: none;
 }
 
 #post-list .card .card-body {
-  padding: 1.25rem 1.75rem;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "title date" "cat pin";
+  align-items: baseline;
+  column-gap: 1.5rem;
+  row-gap: 0.15rem;
+  padding: 0.85rem 0.5rem;
+}
+
+#post-list .card .post-meta,
+#post-list .card .post-meta > .me-auto {
+  display: contents !important;
+}
+
+#post-list .card .post-meta i:not(.fa-thumbtack) {
+  display: none;
 }
 
 #post-list .card .card-body .card-title {
-  font-size: 1.2rem;
+  grid-area: title;
+  margin: 0 !important;
+  font-size: 1.1rem;
   font-weight: 500;
-  letter-spacing: 0.01em;
-  margin-bottom: 0.6rem !important;
+  line-height: 1.5;
+  transition: color 0.15s ease-in-out;
 }
 
-#post-list .card .card-body .post-meta {
+#post-list .card .post-meta time {
+  grid-area: date;
   font-size: 0.85rem;
+  color: var(--text-muted-color);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
-#post-list .card .card-body .post-meta i {
-  opacity: 0.8;
-}
-
-#post-list .card .card-body .post-meta .categories {
-  margin-left: 0.1rem;
+#post-list .card .post-meta .categories {
+  grid-area: cat;
+  margin: 0; /* the categories page's `.categories` rule adds 2rem below */
+  font-size: 0.85rem;
+  color: var(--text-muted-color);
 }
 
 #post-list .card .pin {
+  grid-area: pin;
+  justify-self: end;
+  margin: 0 !important;
+  font-size: 0.75rem;
   color: var(--text-muted-color);
-  opacity: 0.6;
+  opacity: 0.55;
 }
 
-/* card hover: accent the title instead of only the shadow */
-#post-list .card-wrapper .card-title {
-  transition: color 0.2s ease-in-out;
+#post-list .card .pin span {
+  display: none;
 }
 
-#post-list .card-wrapper:hover .card-title {
+#post-list .card-wrapper:hover .card-title,
+#post-list .card-wrapper:focus-within .card-title {
   color: var(--link-color) !important;
 }
 
-/* dark mode: cards were almost the same color as the page */
-:root[data-bs-theme="dark"] #post-list .card {
-  background-color: #222226;
+#post-list .card-wrapper > a:focus-visible {
+  outline: 2px solid var(--link-color);
+  outline-offset: -2px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-bs-theme]) #post-list .card {
-    background-color: #222226;
-  }
+/* ---------- sidebar: smaller avatar, nav labels in normal case ---------- */
+#sidebar #avatar {
+  width: 5.5rem;
+  height: 5.5rem;
+}
+
+#sidebar ul li.nav-item a.nav-link span {
+  display: inline-block;
+  text-transform: lowercase; /* the theme writes "HOME"; show "Home" */
+  letter-spacing: 0;
+  font-size: 95%;
+}
+
+#sidebar ul li.nav-item a.nav-link span::first-letter {
+  text-transform: uppercase;
+}
+
+/* ---------- post body: clearer section breaks ---------- */
+.content h2 {
+  margin-top: 2.75rem;
+}
+
+.content h3 {
+  font-weight: 600;
 }
 
 /* ---------- post header: posted / updated / author / read time on one line ---------- */
@@ -117,34 +184,19 @@ header .post-meta > .d-flex {
   display: none;
 }
 
-/* ---------- light mode: clearer card edges and tag outlines ---------- */
+/* ---------- light mode: clearer tag outlines ---------- */
 :root {
-  --x-card-shadow: rgb(0 0 0 / 4%) 0 1px 2px 0, rgb(0 0 0 / 4%) 0 3px 10px 0, rgb(0 0 0 / 8%) 0 0 0 1px;
-  --x-card-shadow-hover: rgb(0 0 0 / 8%) 0 6px 18px 0, rgb(0 0 0 / 12%) 0 0 0 1px;
   --x-tag-border: #d5d9de;
 }
 
 :root[data-bs-theme="dark"] {
-  --x-card-shadow: var(--card-shadow);
-  --x-card-shadow-hover: var(--card-shadow);
   --x-tag-border: var(--btn-border-color);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-bs-theme]) {
-    --x-card-shadow: var(--card-shadow);
-    --x-card-shadow-hover: var(--card-shadow);
     --x-tag-border: var(--btn-border-color);
   }
-}
-
-#post-list .card {
-  box-shadow: var(--x-card-shadow);
-  transition: box-shadow 0.25s ease-in-out;
-}
-
-#post-list .card-wrapper:hover {
-  box-shadow: var(--x-card-shadow-hover);
 }
 
 .post-tag {
