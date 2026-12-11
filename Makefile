@@ -6,11 +6,8 @@ postmd:
 postmd-dry:
 	@./update_post_md --dry-run
 
-readme:
-	@./update_readme
-
 # 本地预览（Chirpy 7 需要 Ruby 3.x）
 serve:
 	@bash tools/run.sh
 
-.PHONY: postmd postmd-dry readme serve
+.PHONY: postmd postmd-dry serve

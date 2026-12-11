@@ -224,7 +224,6 @@ exclude:
   - "*.gem"
   - Makefile
   - update_post_md
-  - update_readme
   - posts.list
   - "*.gemspec"
   - docs
