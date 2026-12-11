@@ -1,0 +1,242 @@
+/* Site tweaks on top of Chirpy (loaded from `_includes/metadata-hook.html`). */
+
+/* ---------- fonts: pair the Latin fonts with a proper CJK fallback ---------- */
+:root {
+  --cjk-fonts: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Noto Sans SC", "Microsoft YaHei";
+}
+
+body {
+  font-family: "Source Sans Pro", var(--cjk-fonts), sans-serif;
+}
+
+h1, h2, h3, h4, h5,
+.panel-heading,
+#toc-wrapper,
+#post-list .card .card-body .card-title {
+  font-family: Lato, var(--cjk-fonts), sans-serif;
+}
+
+/* ---------- home: compact cards, title + meta only ---------- */
+#post-list .card .card-body .card-text,
+article .post-desc {
+  display: none !important;
+}
+
+#post-list .card-wrapper:not(:last-child) {
+  margin-bottom: 1rem;
+}
+
+#post-list .card .card-body {
+  padding: 1.25rem 1.75rem;
+}
+
+#post-list .card .card-body .card-title {
+  font-size: 1.2rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  margin-bottom: 0.6rem !important;
+}
+
+#post-list .card .card-body .post-meta {
+  font-size: 0.85rem;
+}
+
+#post-list .card .card-body .post-meta i {
+  opacity: 0.8;
+}
+
+#post-list .card .card-body .post-meta .categories {
+  margin-left: 0.1rem;
+}
+
+#post-list .card .pin {
+  color: var(--text-muted-color);
+  opacity: 0.6;
+}
+
+/* card hover: accent the title instead of only the shadow */
+#post-list .card-wrapper .card-title {
+  transition: color 0.2s ease-in-out;
+}
+
+#post-list .card-wrapper:hover .card-title {
+  color: var(--link-color) !important;
+}
+
+/* dark mode: cards were almost the same color as the page */
+:root[data-bs-theme="dark"] #post-list .card {
+  background-color: #222226;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-bs-theme]) #post-list .card {
+    background-color: #222226;
+  }
+}
+
+/* ---------- post header: posted / updated / author / read time on one line ---------- */
+header .post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 1.25rem;
+  row-gap: 0.25rem;
+}
+
+header .post-meta > .d-flex {
+  flex: 1 1 auto;
+  column-gap: 1.25rem;
+}
+
+/* ---------- sidebar: language toggle, same look as the theme-mode button ---------- */
+#sidebar .sidebar-bottom #ui-lang-toggle {
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-bottom: 0.5rem;
+  margin-left: 1rem;
+  padding: 0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--sidebar-btn-color);
+  background-color: var(--sidebar-btn-bg);
+  box-shadow: var(--sidebar-border-color) 0 0 0 1px;
+  transition: all 0.3s ease-in-out;
+}
+
+#sidebar .sidebar-bottom #ui-lang-toggle:hover {
+  color: var(--sidebar-active-color);
+  background-color: var(--sidebar-hover-bg);
+}
+
+/* ---------- post pages: the panel only keeps the TOC ---------- */
+#panel-wrapper:has(#toc-wrapper) > .access {
+  display: none;
+}
+
+/* ---------- light mode: clearer card edges and tag outlines ---------- */
+:root {
+  --x-card-shadow: rgb(0 0 0 / 4%) 0 1px 2px 0, rgb(0 0 0 / 4%) 0 3px 10px 0, rgb(0 0 0 / 8%) 0 0 0 1px;
+  --x-card-shadow-hover: rgb(0 0 0 / 8%) 0 6px 18px 0, rgb(0 0 0 / 12%) 0 0 0 1px;
+  --x-tag-border: #d5d9de;
+}
+
+:root[data-bs-theme="dark"] {
+  --x-card-shadow: var(--card-shadow);
+  --x-card-shadow-hover: var(--card-shadow);
+  --x-tag-border: var(--btn-border-color);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-bs-theme]) {
+    --x-card-shadow: var(--card-shadow);
+    --x-card-shadow-hover: var(--card-shadow);
+    --x-tag-border: var(--btn-border-color);
+  }
+}
+
+#post-list .card {
+  box-shadow: var(--x-card-shadow);
+  transition: box-shadow 0.25s ease-in-out;
+}
+
+#post-list .card-wrapper:hover {
+  box-shadow: var(--x-card-shadow-hover);
+}
+
+.post-tag {
+  border-color: var(--x-tag-border);
+}
+
+/* ---------- light mode: clearer column dividers (sidebar | main | panel) ---------- */
+:root {
+  --x-divider: #e4e7eb;
+  --x-row-hover: rgb(0 0 0 / 3.5%);
+}
+
+:root[data-bs-theme="dark"] {
+  --x-divider: #2c2d30;
+  --x-row-hover: rgb(255 255 255 / 4.5%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-bs-theme]) {
+    --x-divider: #2c2d30;
+    --x-row-hover: rgb(255 255 255 / 4.5%);
+  }
+}
+
+:root:not([data-bs-theme="dark"]) {
+  --main-border-color: var(--x-divider); /* panel lines, footer top line, <hr> */
+  --timeline-color: rgb(0 0 0 / 12%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-bs-theme]) {
+    --main-border-color: rgb(44 45 45);
+    --timeline-color: rgb(63 65 68);
+  }
+}
+
+@media all and (min-width: 850px) {
+  #sidebar {
+    border-right: 1px solid var(--x-divider);
+  }
+}
+
+/* ---------- archives: cleaner timeline ---------- */
+/* no zebra stripes (the dark gradient was cut off at the right edge); highlight on hover instead */
+#archives ul li,
+#archives ul li:nth-child(odd) {
+  position: relative;
+  background: none !important;
+  border-radius: 0.5rem;
+  transition: background-color 0.2s ease-in-out;
+}
+
+#archives ul li:hover {
+  background-color: var(--x-row-hover) !important;
+}
+
+/* fixed-width date column so the dots always sit on the line, whatever the date text */
+#archives .date.day {
+  width: 1.6rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#archives .date.month {
+  width: 2.2rem;
+  text-align: left;
+}
+
+#archives a {
+  position: static;
+  color: var(--text-color);
+}
+
+#archives a:hover {
+  color: var(--link-color);
+}
+
+#archives a::before {
+  position: absolute;
+  float: none;
+  left: 75px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* Chinese UI: one "7月22日" date in the day column, no month column */
+html[lang="zh-CN"] #archives .date.day {
+  width: 4.1rem;
+  font-size: 80%;
+}
+
+html[lang="zh-CN"] #archives .date.month {
+  width: 0;
+  margin: 0 !important;
+}

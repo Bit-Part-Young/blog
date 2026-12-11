@@ -1,0 +1,51 @@
+<!-- Custom head content (Chirpy hook) -->
+
+<!-- Site style tweaks: fonts, compact home cards, one-line post meta, language toggle -->
+<link rel="stylesheet" href="{{ '/assets/css/custom.css' | relative_url }}">
+
+<!-- Home cards: show the category path as "科研工具 › VASP 与 DFT" -->
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('#post-list .post-meta .categories').forEach(function (el) {
+      el.textContent = el.textContent.trim().split(/\s*,\s*/).join(' › ');
+    });
+  });
+</script>
+
+<!--
+  UI language toggle (English / 中文), see `assets/js/ui-lang.js`.
+  Only the theme's interface text is switched; post content is never touched.
+  Strings come from the theme's own locale files, so they follow theme updates.
+-->
+<script>
+  window.UI_LOCALES = {
+    en: {{ site.data.locales['en'] | jsonify }},
+    zh: {{ site.data.locales['zh-CN'] | jsonify }}
+  };
+</script>
+<script>
+  /* The theme formats `[data-ts]` dates and then drops the attributes; keep a copy for re-formatting. */
+  (function () {
+    var keep = function (el) {
+      if (el.nodeType === 1 && el.hasAttribute('data-ts') && !el.hasAttribute('data-ui-ts')) {
+        el.setAttribute('data-ui-ts', el.getAttribute('data-ts'));
+        el.setAttribute('data-ui-df', el.getAttribute('data-df') || '');
+      }
+    };
+    var scan = function (records) {
+      records.forEach(function (r) {
+        r.addedNodes.forEach(function (n) {
+          keep(n);
+          if (n.querySelectorAll) n.querySelectorAll('[data-ts]').forEach(keep);
+        });
+      });
+    };
+    var mo = new MutationObserver(scan);
+    mo.observe(document.documentElement, { childList: true, subtree: true });
+    document.addEventListener('DOMContentLoaded', function () {
+      scan(mo.takeRecords());
+      mo.disconnect();
+    });
+  })();
+</script>
+<script defer src="{{ '/assets/js/ui-lang.js' | relative_url }}"></script>

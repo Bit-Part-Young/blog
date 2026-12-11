@@ -1,0 +1,25 @@
+# Display names for categories derived from the `_posts/` folder tree
+# (see `obsidian.categories_from_path` in `_config.yml`).
+# Key: folder name (same as in the Obsidian vault). Value: category shown on the site.
+# A folder without an entry is shown with its folder name.
+
+# top level
+blog: 博客
+linux: Linux
+markup: 排版语言
+PhD: PhD
+programming: 编程
+scitoolkits: 科研工具
+win-softwares: Win 软件
+
+# second level
+atomate: atomate
+cms-programs: 计算材料程序
+journals: 期刊
+julia: Julia
+lammps-md: LAMMPS 与分子动力学
+python: Python
+server: 服务器
+sjtu: SJTU
+struct-gen: 结构建模
+vasp-dft: VASP 与 DFT

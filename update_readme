@@ -13,7 +13,7 @@ elif [[ $HOSTNAME =~ "LAPTOP" ]]; then
     obsd_md_path="/mnt/d/obsidian-md"
 fi
 
-obsd_readme=${obsd_md_path}/z-blog-related/jekyll.md
+obsd_readme=${obsd_md_path}/blog/jekyll.md
 
 cp ${obsd_readme} ${readme_path}
 

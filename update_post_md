@@ -1,61 +1,167 @@
-#!/bin/bash
+#!/usr/bin/env python3
+"""Mirror the notes listed in `posts.list` from the Obsidian vault into `_posts/`.
 
-# 从 Obsidian md 文档中更新 jekyll-demo 的 notes md 文档
+- Same folder tree and file names as in the vault (no date prefix, no renaming).
+- Notes are copied verbatim; `_plugins/obsidian-compat.rb` handles Obsidian syntax.
+- Posts no longer listed (or gone from the vault) are deleted from `_posts/`.
+- Images embedded with `![[image.png]]` are copied to `assets/img/obsidian/`.
+- Changes are committed with "update post mds" (use --no-commit to skip).
 
-repo_path="$HOME/scripts/sites/jekyll-demo"
-post_md_path="${repo_path}/_posts"
+Usage: ./update_post_md [--vault PATH] [--dry-run] [--no-commit]
+"""
 
-obsd_md_path="${HOME}/scripts/obsidian-md"
-if [[ $HOSTNAME =~ "DESKTOP" ]]; then
-    obsd_md_path="/mnt/e/obsidian-md"
-elif [[ $HOSTNAME =~ "LAPTOP" ]]; then
-    obsd_md_path="/mnt/d/obsidian-md"
-fi
+import argparse
+import filecmp
+import os
+import re
+import shutil
+import socket
+import subprocess
+import sys
+from pathlib import Path
 
-post_md_files=$(find "${post_md_path}" -type f -name "*.md")
-obsd_md_files=$(find "${obsd_md_path}" -type f -name "*.md")
+REPO = Path(__file__).resolve().parent
+POSTS = REPO / "_posts"
+ATTACH = REPO / "assets" / "img" / "obsidian"
+MANIFEST = REPO / "posts.list"
 
-
-for post_md in $post_md_files; do
-    post_md_name=$(basename "${post_md}")
-    # 去掉文件名中的日期
-    post_md_nodate=$(echo "${post_md_name}" | sed -E "s/^[0-9]{4}-[0-9]{2}-[0-9]{2}-//")
-
-    if ! [[ $post_md_nodate =~ ^(index\.md|intro\.md|README\.md)$ ]]; then
-        for obsd_md in $obsd_md_files; do
-            obsd_md_name=$(basename "${obsd_md}")
-
-            if [[ "${post_md_nodate}" == "${obsd_md_name}" ]]; then
-                cp "${obsd_md}" "${post_md}"
-            fi
-        done
-    fi
-done
+IMAGE_EXT = {".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp", ".bmp", ".avif"}
+EMBED_RE = re.compile(r"!\[\[([^\[\]\n|#]+?)(?:[|#][^\]\n]*)?\]\]")
+FENCE_RE = re.compile(r"^\s*(`{3,}|~{3,})")
 
 
-git_update(){
-    git status --short --branch
-    echo
-    git add "${post_md_path}"
-    git commit -m "update post mds"
-    echo
-}
+def default_vault() -> Path:
+    if os.environ.get("OBSIDIAN_VAULT"):
+        return Path(os.environ["OBSIDIAN_VAULT"]).expanduser()
+    host = os.environ.get("HOSTNAME") or socket.gethostname()
+    if "DESKTOP" in host:
+        return Path("/mnt/e/obsidian-md")
+    if "LAPTOP" in host:
+        return Path("/mnt/d/obsidian-md")
+    return Path.home() / "scripts" / "obsidian-md"
 
 
-update_num(){
-    cd "${repo_path}" || exit
+def read_manifest(vault: Path) -> dict[str, Path]:
+    """Return {relative path under _posts: source file in vault}."""
+    notes: dict[str, Path] = {}
+    for lineno, raw in enumerate(MANIFEST.read_text(encoding="utf-8").splitlines(), 1):
+        entry = raw.split("#", 1)[0].strip()
+        if not entry:
+            continue
+        src = vault / entry
+        if src.is_dir():
+            for dirpath, dirnames, filenames in os.walk(src):
+                dirnames[:] = sorted(d for d in dirnames if not d.startswith((".", "_")))
+                for fn in sorted(filenames):
+                    if fn.endswith(".md") and not fn.startswith((".", "_")):
+                        f = Path(dirpath) / fn
+                        notes[f.relative_to(vault).as_posix()] = f
+        elif src.is_file() and src.suffix == ".md":
+            notes[Path(entry).as_posix()] = src
+        else:
+            print(f"! posts.list:{lineno}: not found in vault: {entry}", file=sys.stderr)
+    return notes
 
-    update_md_num=$(git status --short --branch | grep -c "\.md$")
 
-    if [[ $update_md_num -eq 0 ]]; then
-        echo "No post md files are updated."
-    else
-        echo -e "${update_md_num} post md file(s) is(are) updated.\n"
-        git_update
-    fi
+def embedded_images(text: str) -> set[str]:
+    names, fence = set(), None
+    for line in text.splitlines():
+        m = FENCE_RE.match(line)
+        if fence:
+            if m and m.group(1)[0] == fence[0] and len(m.group(1)) >= len(fence):
+                fence = None
+            continue
+        if m:
+            fence = m.group(1)
+            continue
+        for target in EMBED_RE.findall(line):
+            if Path(target.strip()).suffix.lower() in IMAGE_EXT:
+                names.add(Path(target.strip()).name)
+    return names
 
-    cd - > /dev/null 2>&1 || exit
-}
+
+def vault_files_by_name(vault: Path) -> dict[str, Path]:
+    found: dict[str, Path] = {}
+    for dirpath, dirnames, filenames in os.walk(vault):
+        dirnames[:] = [d for d in dirnames if not d.startswith(".")]
+        for fn in filenames:
+            if Path(fn).suffix.lower() in IMAGE_EXT:
+                found.setdefault(fn, Path(dirpath) / fn)
+    return found
 
 
-update_num
+def sync_tree(wanted: dict[str, Path], dest: Path, pattern: str, dry: bool) -> list[str]:
+    log = []
+    for rel, src in sorted(wanted.items()):
+        dst = dest / rel
+        if dst.exists() and filecmp.cmp(src, dst, shallow=False):
+            continue
+        log.append(f"{'M' if dst.exists() else 'A'} {dst.relative_to(REPO)}")
+        if not dry:
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(src, dst)
+    if dest.exists():
+        for f in sorted(dest.rglob(pattern)):
+            if f.is_file() and f.relative_to(dest).as_posix() not in wanted:
+                log.append(f"D {f.relative_to(REPO)}")
+                if not dry:
+                    f.unlink()
+        if not dry:
+            for d in sorted((p for p in dest.rglob("*") if p.is_dir()), reverse=True):
+                if not any(d.iterdir()):
+                    d.rmdir()
+    return log
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--vault", type=Path, default=default_vault())
+    ap.add_argument("--dry-run", action="store_true", help="only show what would change")
+    ap.add_argument("--no-commit", action="store_true", help="don't git commit the changes")
+    args = ap.parse_args()
+
+    vault = args.vault.expanduser().resolve()
+    if not vault.is_dir():
+        print(f"Obsidian vault not found: {vault}", file=sys.stderr)
+        return 1
+
+    notes = read_manifest(vault)
+
+    seen: dict[str, str] = {}
+    for rel in notes:
+        stem = Path(rel).stem
+        if stem in seen:
+            print(f"! same note name (same post URL): {seen[stem]} and {rel}", file=sys.stderr)
+        seen.setdefault(stem, rel)
+
+    images: set[str] = set()
+    for src in notes.values():
+        images |= embedded_images(src.read_text(encoding="utf-8", errors="replace"))
+    attachments: dict[str, Path] = {}
+    if images:
+        by_name = vault_files_by_name(vault)
+        for name in sorted(images):
+            if name in by_name:
+                attachments[name] = by_name[name]
+            else:
+                print(f"! embedded image not found in vault: {name}", file=sys.stderr)
+
+    log = sync_tree(notes, POSTS, "*.md", args.dry_run)
+    log += sync_tree(attachments, ATTACH, "*", args.dry_run) if attachments or ATTACH.exists() else []
+
+    if not log:
+        print("No post md files are updated.")
+        return 0
+    print("\n".join(log))
+    print(f"\n{len(log)} file(s) {'would be ' if args.dry_run else ''}updated.\n")
+
+    if not args.dry_run and not args.no_commit:
+        paths = ["_posts"] + (["assets/img/obsidian"] if ATTACH.exists() or attachments else [])
+        subprocess.run(["git", "add", "-A", *paths], cwd=REPO, check=True)
+        subprocess.run(["git", "commit", "-q", "-m", "update post mds"], cwd=REPO, check=False)
+        subprocess.run(["git", "status", "--short", "--branch"], cwd=REPO, check=False)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

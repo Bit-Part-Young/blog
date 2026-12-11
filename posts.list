@@ -1,0 +1,23 @@
+# Notes published from the Obsidian vault (~/scripts/obsidian-md) to `_posts/`.
+#
+# One vault-relative path per line: a note (`dir/note.md`) or a folder (`dir/`,
+# all notes below it). `#` starts a comment. Run `make postmd` (./update_post_md)
+# to mirror these into `_posts/` with the same folder tree and file names.
+# Notes no longer listed (or deleted from the vault) are removed from `_posts/`.
+
+linux/linux-cli-tools.md
+linux/macos.md
+scitoolkits/atomate/atomate-usage.md
+scitoolkits/cms-programs/ase-usage.md
+scitoolkits/cms-programs/origin-usage.md
+scitoolkits/cms-programs/pymatgen-usage.md
+scitoolkits/journals/journal-subscription.md
+scitoolkits/lammps-md/lammps-install.md
+scitoolkits/server/hpc-tutorial.md
+scitoolkits/server/manager-repair.md
+scitoolkits/struct-gen/atomsk-usage.md
+scitoolkits/struct-gen/ms-usage.md
+scitoolkits/struct-gen/pyxtal-usage.md
+scitoolkits/struct-gen/sqsgen-usage.md
+scitoolkits/struct-gen/struct-gen.md
+scitoolkits/vasp-dft/vasp-usage.md
