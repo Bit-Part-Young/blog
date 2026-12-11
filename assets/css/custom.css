@@ -257,15 +257,17 @@ html[lang="zh-CN"] #archives .date.month {
   color: var(--text-muted-color);
 }
 
-.content ul:not([class]) {
+/* by nesting depth only: a list holding to-do items gets class="task-list", and its sub-lists
+   must still count as level 2, 3 (to-do items themselves have no bullet, see below) */
+.content ul {
   list-style-type: disc;
 }
 
-.content ul:not([class]) ul:not([class]) {
+.content :is(ul, ol) ul {
   list-style-type: circle;
 }
 
-.content ul:not([class]) ul:not([class]) ul:not([class]) {
+.content :is(ul, ol) :is(ul, ol) ul {
   list-style-type: square;
 }
 
