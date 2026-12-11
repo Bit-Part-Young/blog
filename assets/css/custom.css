@@ -343,28 +343,41 @@ html[lang="zh-CN"] #archives .date.month {
 }
 
 /* ---------- post body: to-do lists ---------- */
-/* items separated by blank lines get wrapped in <p>, which moves the checkbox icon inside it;
-   give that icon the same look the theme gives `li > i` */
-.content ul.task-list li > p > i:first-child {
-  width: 2rem;
-  margin-left: -1.25rem;
-  color: var(--checkbox-color);
+/* The checkbox sits where a bullet would: in the list's left gutter, centered on the bullet's
+   position (0.85em left of the item), so to-dos and normal items in one list line up, and their
+   text starts at the same x. The icon may be wrapped in <p> when items are separated by blank lines. */
+.content ul.task-list {
+  -webkit-padding-start: 1.75rem;
+  padding-inline-start: 1.75rem;
 }
 
-.content ul.task-list li > p > i.checked:first-child {
-  color: var(--checkbox-checked-color);
-}
-
-/* a list mixing normal items and `- [ ]` items is marked `task-list` as a whole, and the theme then
-   drops the bullets of every item in it (sub-lists too); keep bullets on the non-task items */
-.content ul.task-list li:not(.task-list-item) {
-  list-style-type: inherit;
+.content ul.task-list li {
   padding-left: 0.25rem;
 }
 
-.content ul.task-list:has(> li:not(.task-list-item)) {
-  -webkit-padding-start: 1.75rem;
-  padding-inline-start: 1.75rem;
+.content ul.task-list li:not(.task-list-item) {
+  list-style-type: inherit;
+}
+
+.content ul.task-list li.task-list-item {
+  position: relative;
+}
+
+.content ul.task-list li.task-list-item > i:first-child,
+.content ul.task-list li.task-list-item > p:first-child > i:first-child {
+  position: absolute;
+  top: 0.09em; /* optical: match the bullet's vertical center */
+  left: calc(-0.85em - 0.5em); /* bullet center minus half the icon width */
+  width: 1em;
+  margin: 0;
+  line-height: inherit;
+  text-align: center;
+  color: var(--checkbox-color);
+}
+
+.content ul.task-list li.task-list-item > i.checked:first-child,
+.content ul.task-list li.task-list-item > p:first-child > i.checked:first-child {
+  color: var(--checkbox-checked-color);
 }
 
 /* square checkboxes, like Obsidian (theme uses circle icons) */
