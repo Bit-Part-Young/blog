@@ -4,13 +4,16 @@
   <!--
     Local preview (`jekyll serve`): the theme only registers its PWA service worker in production,
     so drop any worker left in this browser by earlier previews; it would keep serving old cached
-    files and polling a `/sw.min.js` that no longer exists.
+    files and polling a `/sw.min.js` that no longer exists (see also _plugins/dev-sw-reset.rb).
   -->
   <script>
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.getRegistrations().then(function (rs) {
         rs.forEach(function (r) { r.unregister(); });
       });
+    }
+    if (window.caches) {
+      caches.keys().then(function (ks) { ks.forEach(function (k) { caches.delete(k); }); });
     }
   </script>
 {% endunless %}
