@@ -8,6 +8,6 @@ postmd-dry:
 
 # 本地预览（Chirpy 7 需要 Ruby 3.x）
 serve:
-	@bash tools/run.sh
+	@bundle exec jekyll s -l -H 127.0.0.1
 
 .PHONY: postmd postmd-dry serve
