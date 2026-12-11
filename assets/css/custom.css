@@ -240,3 +240,75 @@ html[lang="zh-CN"] #archives .date.month {
   width: 0;
   margin: 0 !important;
 }
+
+/* ---------- post body: lists ---------- */
+/* kramdown wraps an item in <p> when it follows a nested list; don't let that add a gap */
+.content li > p {
+  margin-bottom: 0;
+}
+
+.content li > ul,
+.content li > ol {
+  margin-top: 0.15rem;
+}
+
+/* softer bullets, distinct per level */
+.content ul li::marker {
+  color: var(--text-muted-color);
+}
+
+.content ul:not([class]) {
+  list-style-type: disc;
+}
+
+.content ul:not([class]) ul:not([class]) {
+  list-style-type: circle;
+}
+
+.content ul:not([class]) ul:not([class]) ul:not([class]) {
+  list-style-type: square;
+}
+
+.content ol li::marker {
+  color: var(--text-muted-color);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- post body: horizontal rules ---------- */
+/* notes put `---` before most headings: keep it as a light section break, not a hard line */
+.content hr {
+  margin: 2rem 0 1.25rem;
+  border-top-color: var(--main-border-color);
+  opacity: 0.7;
+}
+
+.content hr + h2,
+.content hr + h3,
+.content hr + h4 {
+  margin-top: 1rem;
+}
+
+/* ---------- post body: to-do lists ---------- */
+/* items separated by blank lines get wrapped in <p>, which moves the checkbox icon inside it;
+   give that icon the same look the theme gives `li > i` */
+.content ul.task-list li > p > i:first-child {
+  width: 2rem;
+  margin-left: -1.25rem;
+  color: var(--checkbox-color);
+}
+
+.content ul.task-list li > p > i.checked:first-child {
+  color: var(--checkbox-checked-color);
+}
+
+/* a list mixing normal items and `- [ ]` items is marked `task-list` as a whole, and the theme then
+   drops the bullets of every item in it (sub-lists too); keep bullets on the non-task items */
+.content ul.task-list li:not(.task-list-item) {
+  list-style-type: inherit;
+  padding-left: 0.25rem;
+}
+
+.content ul.task-list:has(> li:not(.task-list-item)) {
+  -webkit-padding-start: 1.75rem;
+  padding-inline-start: 1.75rem;
+}

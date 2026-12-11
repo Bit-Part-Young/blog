@@ -168,6 +168,10 @@ baseurl: "/blog"
 kramdown:
   # Obsidian (with "Strict line breaks" off) renders a single newline as a line break
   hard_wrap: true
+  # keep text as typed, like Obsidian: no -- → –, ... → …, "" → “”
+  smart_quotes: apos,apos,quot,quot
+  typographic_symbols:
+    { hellip: "...", mdash: "---", ndash: "--", laquo: "<<", raquo: ">>", laquo_space: "<< ", raquo_space: " >>" }
   footnote_backlink: "&#8617;&#xfe0e;"
   syntax_highlighter: rouge
   syntax_highlighter_opts: # Rouge Options › https://github.com/jneen/rouge#full-options

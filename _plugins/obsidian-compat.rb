@@ -277,11 +277,12 @@ module ObsidianCompat
       end
       # [text](note.md#heading) -> post URL
       text.gsub(/(?<!!)\[([^\]\n]*)\]\(<?([^)\s>]+?\.md)(#[^)\s>]*)?>?\)/) do
+        whole = Regexp.last_match(0) # save it: later regex calls overwrite Regexp.last_match
         label, href, anchor = Regexp.last_match.captures
-        next Regexp.last_match(0) if href =~ %r!\A[a-z][a-z0-9+.-]*://!i
+        next whole if href.match?(%r!\A[a-z][a-z0-9+.-]*://!i) # external link
 
         url = @links[File.basename(unescape(href), ".md")]
-        next Regexp.last_match(0) unless url
+        next whole unless url
 
         protect("[#{label}](#{url}#{anchor ? heading_anchor(unescape(anchor[1..])) : ''})")
       end
