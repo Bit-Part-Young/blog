@@ -5,6 +5,8 @@
 - Notes are copied verbatim; `_plugins/obsidian-compat.rb` handles Obsidian syntax.
 - Posts no longer listed (or gone from the vault) are deleted from `_posts/`.
 - Images embedded with `![[image.png]]` are copied to `assets/img/obsidian/`.
+- Each note's last change in the vault's git history goes to `_data/lastmod.yml`; the site uses
+  it as the post's update date ("Recently updated", "Updated" in the post header).
 - Changes are committed with "update post mds" (use --no-commit to skip).
 
 Usage: ./update_post_md [--vault PATH] [--dry-run] [--no-commit]
@@ -18,12 +20,14 @@ import shutil
 import socket
 import subprocess
 import sys
+from datetime import datetime
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent
 POSTS = REPO / "_posts"
 ATTACH = REPO / "assets" / "img" / "obsidian"
 MANIFEST = REPO / "posts.list"
+LASTMOD = REPO / "_data" / "lastmod.yml"
 
 IMAGE_EXT = {".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp", ".bmp", ".avif"}
 EMBED_RE = re.compile(r"!\[\[([^\[\]\n|#]+?)(?:[|#][^\]\n]*)?\]\]")
@@ -113,6 +117,33 @@ def sync_tree(wanted: dict[str, Path], dest: Path, pattern: str, dry: bool) -> l
     return log
 
 
+def note_dates(vault: Path, notes: dict[str, Path]) -> dict[str, str]:
+    """{post path: ISO time of the note's last commit in the vault} (file mtime if never committed)."""
+    dates = {}
+    for rel, src in sorted(notes.items()):
+        out = subprocess.run(
+            ["git", "-C", str(vault), "log", "-1", "--format=%cI", "--", str(src.relative_to(vault))],
+            capture_output=True, text=True, check=False,
+        ).stdout.strip()
+        if not out:
+            out = datetime.fromtimestamp(src.stat().st_mtime).astimezone().isoformat(timespec="seconds")
+        dates[rel] = out
+    return dates
+
+
+def write_lastmod(dates: dict[str, str], dry: bool) -> list[str]:
+    text = "# Last change of each note in the Obsidian vault (written by update_post_md)\n" + "".join(
+        f'"{rel}": "{d}"\n' for rel, d in dates.items()
+    )
+    if LASTMOD.exists() and LASTMOD.read_text(encoding="utf-8") == text:
+        return []
+    log = [f"{'M' if LASTMOD.exists() else 'A'} {LASTMOD.relative_to(REPO)}"]
+    if not dry:
+        LASTMOD.parent.mkdir(exist_ok=True)
+        LASTMOD.write_text(text, encoding="utf-8")
+    return log
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--vault", type=Path, default=default_vault())
@@ -148,6 +179,7 @@ def main() -> int:
 
     log = sync_tree(notes, POSTS, "*.md", args.dry_run)
     log += sync_tree(attachments, ATTACH, "*", args.dry_run) if attachments or ATTACH.exists() else []
+    log += write_lastmod(note_dates(vault, notes), args.dry_run)
 
     if not log:
         print("No post md files are updated.")
@@ -156,7 +188,7 @@ def main() -> int:
     print(f"\n{len(log)} file(s) {'would be ' if args.dry_run else ''}updated.\n")
 
     if not args.dry_run and not args.no_commit:
-        paths = ["_posts"] + (["assets/img/obsidian"] if ATTACH.exists() or attachments else [])
+        paths = ["_posts", str(LASTMOD.relative_to(REPO))] + (["assets/img/obsidian"] if ATTACH.exists() or attachments else [])
         subprocess.run(["git", "add", "-A", *paths], cwd=REPO, check=True)
         subprocess.run(["git", "commit", "-q", "-m", "update post mds"], cwd=REPO, check=False)
         subprocess.run(["git", "status", "--short", "--branch"], cwd=REPO, check=False)

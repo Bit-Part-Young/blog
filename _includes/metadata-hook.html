@@ -30,6 +30,25 @@
   });
 </script>
 
+<!-- Sidebar: counts next to Categories / Tags / Archives (all posts) -->
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var counts = {
+      categories: {{ site.categories.size }},
+      tags: {{ site.tags.size }},
+      archives: {{ site.posts.size }}
+    };
+    document.querySelectorAll('#sidebar nav a.nav-link[href]').forEach(function (a) {
+      var tab = a.getAttribute('href').replace(/\/$/, '').split('/').pop();
+      if (!(tab in counts)) return;
+      var n = document.createElement('span');
+      n.className = 'nav-count';
+      n.textContent = counts[tab];
+      a.appendChild(n);
+    });
+  });
+</script>
+
 <!--
   UI language toggle (English / 中文), see `assets/js/ui-lang.js`.
   Only the theme's interface text is switched; post content is never touched.

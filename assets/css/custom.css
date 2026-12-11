@@ -405,3 +405,34 @@ html[lang="zh-CN"] #archives .date.month {
     --text-color: #bfc0c2;
   }
 }
+
+/* ---------- sidebar: counts in the nav ---------- */
+#sidebar ul li.nav-item a.nav-link span.nav-count {
+  margin-left: auto;
+  padding-right: 0.25rem;
+  font-size: 0.8rem;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  text-transform: none;
+  color: var(--sidebar-muted-color);
+  opacity: 0.8;
+}
+
+/* ---------- home panel: "Recently updated" with dates ---------- */
+#access-lastmod li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+#access-lastmod li > a {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+#access-lastmod li > time {
+  flex: none;
+  font-size: 0.75rem;
+  color: var(--text-muted-color);
+  font-variant-numeric: tabular-nums;
+}

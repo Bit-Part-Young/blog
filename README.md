@@ -7,7 +7,7 @@ Obsidian 笔记的发布站点，基于 [Jekyll](https://jekyllrb.com) + [Chirpy
 ## 发布流程
 
 1. 在 `posts.list` 中列出要发布的笔记（Obsidian 库内相对路径，可写文件或目录）
-2. `make postmd`：同步到 `_posts/`，目录结构与文件名与库中一致，并自动 commit
+2. `make postmd`：同步到 `_posts/`，目录结构与文件名与库中一致，并自动 commit；每篇笔记在库中 git 历史里的最后修改时间写入 `_data/lastmod.yml`，作为文章的更新日期
 3. `git push`：GitHub Actions 构建并部署到 GitHub Pages
 
 `make postmd-dry` 可预览将要同步的变化；库路径可用环境变量 `OBSIDIAN_VAULT` 指定。
